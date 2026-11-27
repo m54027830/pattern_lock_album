@@ -306,7 +306,7 @@ private struct PrivacyCover: View {
             AlbumTheme.background.ignoresSafeArea()
             VStack(spacing: 12) {
                 PatternMark(size: 68)
-                Text("PatternVault").font(.system(size: 20, weight: .semibold))
+                Text("Private Folder").font(.system(size: 20, weight: .semibold))
             }.foregroundStyle(AlbumTheme.ink)
         }.protectedPreferredColorScheme(.light)
     }

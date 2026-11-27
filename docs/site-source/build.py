@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build self-contained pages for every supported app language. No third-party dependencies."""
 import argparse
+import base64
 import html
 import json
 import re
@@ -41,7 +42,16 @@ def language_menu(lang, filename):
     links = ''.join(f'<a data-language-link href="{language_href(lang, other, filename)}" lang="{other}" hreflang="{other}"' + (' aria-current="true"' if other == lang else '') + f'>{LABELS[other]["native_name"]}</a>' for other in LANGUAGES)
     return f'<details class="language-picker" data-language-picker><summary aria-label="{l["language"]}: {l["native_name"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>{l["native_name"]}</span></summary><nav aria-label="{l["language"]}">{links}</nav></details>'
 
-MARK = (SOURCE.parent.parent / 'patternlock/Assets.xcassets/PVMonogram.imageset/PVMonogram.svg').read_text().strip()
+BRAND_ICONS = SOURCE.parent.parent / 'patternlock/Branding'
+
+
+def inline_brand_icon(filename):
+    artwork = (BRAND_ICONS / filename).read_bytes()
+    return 'data:image/png;base64,' + base64.b64encode(artwork).decode('ascii')
+
+
+FAVICON = inline_brand_icon('FolderIcon.png')
+HEADER_ICON = inline_brand_icon('FolderIcon@2x.png')
 ICONS = {
  'privacy-policy':'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/>',
  'terms-of-use':'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9zM14 3v6h6M8 13h8M8 17h5"/>',
@@ -92,6 +102,7 @@ def nav(lang, pages, slug):
 
 def chrome(lang, pages, slug, title, description, lead, main, toc='', home=False):
     l = LABELS[lang]
+    app_name = esc(CONFIG['localized_app_names'].get(lang, CONFIG['app_name']))
     filename = 'index.html' if home else slug + '.html'
     alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{language_href(lang,other,filename)}">' for other in LANGUAGES)
     alternates += f'<link rel="alternate" hreflang="x-default" href="{language_href(lang,"en",filename)}">'
@@ -106,14 +117,15 @@ def chrome(lang, pages, slug, title, description, lead, main, toc='', home=False
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#152b35">
-<title>{esc(title)} — {esc(CONFIG['app_name'])}</title>
+<link rel="icon" type="image/png" href="{FAVICON}">
+<title>{esc(title)} — {app_name}</title>
 {alternates}
 <style>\n{CSS}\n</style>
 </head>
 <body>
 <a class="skip" href="#main">{l['skip']}</a>
 <header class="topbar"><div class="shell header-inner">
-<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">{MARK}</span>{esc(CONFIG['app_name'])}</a>
+<a class="brand" href="index.html"><img class="brand-mark" alt="" src="{HEADER_ICON}" width="38" height="38"><span class="brand-name">{app_name}</span></a>
 <nav class="nav" aria-label="{l['navigation']}">{nav(lang,pages,slug)}</nav>
 {language_menu(lang,filename)}
 </div></header>
@@ -125,7 +137,7 @@ def chrome(lang, pages, slug, title, description, lead, main, toc='', home=False
 {draft}
 {body}
 </main>
-<footer class="footer"><div class="shell"><div class="footer-inner"><div><strong>{esc(CONFIG['app_name'])}</strong><p>{l['foot']}</p></div><div class="footer-links">{footerlinks}</div></div><p class="footer-note">{l['support']}: {render_copy('{{contact}}',lang)}</p></div></footer>
+<footer class="footer"><div class="shell"><div class="footer-inner"><div><strong>{app_name}</strong><p>{l['foot']}</p></div><div class="footer-links">{footerlinks}</div></div><p class="footer-note">{l['support']}: {render_copy('{{contact}}',lang)}</p></div></footer>
 {script}
 </body>
 </html>

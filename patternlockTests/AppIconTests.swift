@@ -29,6 +29,16 @@ import XCTest
         }
     }
 
+    func testLaunchIconIsAvailableOutsideTheAssetCatalog() throws {
+        // The system launch screen resolves these resources before the app starts.
+        for (name, pixels) in [("FolderIcon", 68), ("FolderIcon@2x", 136), ("FolderIcon@3x", 204)] {
+            let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "png"))
+            let image = try XCTUnwrap(UIImage(data: Data(contentsOf: url))?.cgImage)
+            XCTAssertEqual(image.width, pixels)
+            XCTAssertEqual(image.height, pixels)
+        }
+    }
+
     func testUtilityChoicesPersistWithoutChangingTheBundledAppName() async {
         let client = IconClient()
         let store = AppIconStore(client: client)
@@ -40,10 +50,10 @@ import XCTest
         }
         XCTAssertEqual(client.calls.compactMap { $0 }, ["AppIconCalculator", "AppIconPrinter", "AppIconWiFi", "AppIconChatbot", "AppIconNotes", "AppIconWeather", "AppIconClock", "AppIconCompass"])
         for key in ["CFBundleDisplayName", "CFBundleName"] {
-            XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: key) as? String, "PatternVault")
+            XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: key) as? String, String(localized: "Private Folder"))
         }
         for icon in [.classic] + AppIcon.patternIcons {
-            XCTAssertEqual(icon.shortcutName, "PatternVault")
+            XCTAssertEqual(icon.shortcutName, String(localized: "Private Folder"))
         }
     }
 

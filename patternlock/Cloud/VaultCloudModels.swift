@@ -6,15 +6,15 @@ nonisolated enum VaultCloudError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .signedOut: String(localized: "Sign in to iCloud in iPhone Settings to continue.")
-        case .accountChanged: String(localized: "Sign in to the Apple Account used to set up this vault’s cloud access.")
+        case .accountChanged: String(localized: "Sign in to the Apple Account used to set up this folder’s cloud access.")
         case .invalidPhrase: String(localized: "This sharing phrase couldn’t be opened. Check every word and ask the owner whether access is still available.")
-        case .unavailable: String(localized: "This shared vault is unavailable. It may have been claimed by another Apple Account or revoked by its owner.")
+        case .unavailable: String(localized: "This shared folder is unavailable. It may have been claimed by another Apple Account or revoked by its owner.")
         case .invalidData: String(localized: "The encrypted cloud data couldn’t be verified. Your local files have been kept.")
-        case .readOnly: String(localized: "Only the owner can change a shared vault.")
-        case .exportDisabled: String(localized: "The owner has turned off exporting from this shared vault.")
-        case .expired: String(localized: "Access to this shared vault has expired.")
-        case .openLimit: String(localized: "This shared vault has reached its open limit.")
-        case .duplicateShare: String(localized: "This shared vault is already on this device. Use its pattern to open it.")
+        case .readOnly: String(localized: "Only the owner can change a shared folder.")
+        case .exportDisabled: String(localized: "The owner has turned off exporting from this shared folder.")
+        case .expired: String(localized: "Access to this shared folder has expired.")
+        case .openLimit: String(localized: "This shared folder has reached its open limit.")
+        case .duplicateShare: String(localized: "This shared folder is already on this device. Use its pattern to open it.")
         case .cloudStopped: String(localized: "Cloud backup and sharing are stopped on this device after a duress unlock.")
         case .missingRecipientLabel: String(localized: "Enter a recipient label before creating a sharing phrase.")
         }

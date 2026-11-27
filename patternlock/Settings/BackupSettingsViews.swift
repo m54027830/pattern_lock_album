@@ -25,7 +25,7 @@ struct FileBackupSettingsView: View {
                 }
             } footer: {
                 if loaded && !hasRecovery {
-                    Text(String(localized: "Set up a recovery phrase in vault settings before exporting a file."))
+                    Text(String(localized: "Set up a recovery phrase in folder settings before exporting a file."))
                 }
             }
             if let error { Section { Text(error).foregroundStyle(.red) } }
@@ -57,10 +57,10 @@ struct BackupExportView: View {
         Form {
             Section {
                 Label(String(localized: "Encrypted backup"), systemImage: "lock.doc")
-                Text(String(localized: "Your photos, videos, folders, and vault name are encrypted before saving. Choose iCloud Drive in Files to keep the backup in iCloud."))
-                SecureField(String(localized: "This vault’s recovery phrase"), text: $phrase).textInputAutocapitalization(.never).autocorrectionDisabled()
+                Text(String(localized: "Your photos, videos, subfolders, and folder name are encrypted before saving. Choose iCloud Drive in Files to keep the backup in iCloud."))
+                SecureField(String(localized: "This folder’s recovery phrase"), text: $phrase).textInputAutocapitalization(.never).autocorrectionDisabled()
                     .clipboardPasteButton(text: $phrase, belowField: true)
-            } footer: { Text(String(localized: "Save the phrase separately and wait for iCloud Drive to finish uploading before deleting PatternVault. Deleting the app removes local vaults. Restoration needs both the backup file and its original phrase.")) }
+            } footer: { Text(String(localized: "Save the phrase separately and wait for iCloud Drive to finish uploading before deleting Private Folder. Deleting the app removes local folders. Restoration needs both the backup file and its original phrase.")) }
             Section {
                 Button(String(localized: "Export backup file"), systemImage: "arrow.up.doc", action: createBackup).disabled(phrase.isEmpty || busy || store.isBusy)
                 if busy { ProgressView(String(localized: "Encrypting backup…")) }
@@ -145,12 +145,12 @@ struct RestoreVaultView: View {
             if let prepared {
                 Section {
                     Label(String(localized: "Backup opened"), systemImage: "checkmark.shield")
-                    Text(String(localized: "Files: \(prepared.snapshot.items.count) · Folders: \(prepared.snapshot.folders.count)"))
-                    TextField(String(localized: "New vault name"), text: $name)
-                } footer: { Text(String(localized: "Restore creates a separate vault and keeps all existing vaults. Choose a unique name and pattern. After restoring, generate a new recovery phrase in its settings.")) }
+                    Text(String(localized: "Files: \(prepared.snapshot.items.count) · Subfolders: \(prepared.snapshot.folders.count)"))
+                    TextField(String(localized: "New folder name"), text: $name)
+                } footer: { Text(String(localized: "Restore creates a separate folder and keeps all existing folders. Choose a unique name and pattern. After restoring, generate a new recovery phrase in its settings.")) }
                 Section {
                     NavigationLink(String(localized: "Choose a pattern and restore")) {
-                        PatternSetupView(title: String(localized: "Restored vault pattern"), needsCurrentPattern: false) { _, pattern in
+                        PatternSetupView(title: String(localized: "Restored folder pattern"), needsCurrentPattern: false) { _, pattern in
                             _ = try await VaultBackup.shared.install(prepared, name: name, pattern: pattern, authenticator: authenticator)
                             self.prepared = nil
                             restored = true
@@ -159,8 +159,8 @@ struct RestoreVaultView: View {
                 }
             } else if restored {
                 Section {
-                    Label(String(localized: "Vault restored"), systemImage: "checkmark.circle")
-                    Text(String(localized: "Draw your new pattern on the lock screen to open the restored vault."))
+                    Label(String(localized: "Folder restored"), systemImage: "checkmark.circle")
+                    Text(String(localized: "Draw your new pattern on the lock screen to open the restored folder."))
                     Button(String(localized: "Done")) { onRestored?(); dismiss() }
                 }
             } else {
@@ -263,14 +263,14 @@ struct RecoverPatternView: View {
             if recovered {
                 Section {
                     Label(String(localized: "Pattern changed"), systemImage: "checkmark.shield")
-                    Text(String(localized: "Use your new pattern to unlock the vault."))
+                    Text(String(localized: "Use your new pattern to unlock the folder."))
                     Button(String(localized: "Return to lock screen"), action: completion)
                 }
             } else {
                 Section {
                     SecureField(String(localized: "Recovery phrase"), text: $phrase).textInputAutocapitalization(.never).autocorrectionDisabled()
                         .clipboardPasteButton(text: $phrase, belowField: true)
-                } footer: { Text(String(localized: "This resets a pattern for a vault still on this device. After reinstalling PatternVault, use Restore from iCloud with a completed backup and its recovery phrase.")) }
+                } footer: { Text(String(localized: "This resets a pattern for a folder still on this device. After reinstalling Private Folder, use Restore from iCloud with a completed backup and its recovery phrase.")) }
                 Section {
                     NavigationLink(String(localized: "Choose a new pattern")) {
                         PatternSetupView(title: String(localized: "Reset pattern"), needsCurrentPattern: false) { _, pattern in
@@ -282,6 +282,6 @@ struct RecoverPatternView: View {
             }
         }
         .scrollContentBackground(.hidden).background(AlbumTheme.background)
-        .navigationTitle(String(localized: "Recover vault")).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(String(localized: "Recover folder")).navigationBarTitleDisplayMode(.inline)
     }
 }

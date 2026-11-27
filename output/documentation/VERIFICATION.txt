@@ -1,6 +1,9 @@
-Pattern static documentation verification — 15 November 2026
+Private Folder static documentation verification
 
-Current package: Pattern-HTML-Pages-All-Languages.zip
+On 27 November 2026, all 35 pages displayed the localized app name and the
+metallic folder artwork at viewport widths of 320, 375, 821, 1024, and 1347 px.
+
+Current package: Private-Folder-HTML-Pages-All-Languages.zip
 Languages match the app catalog: en, ja, ko, fr, de, it, zh-Hans.
 Publisher: Green Monster (developer: Studio M.). Country: Japan.
 Public support email remains TBD at the user's request; no fake mailbox is linked.

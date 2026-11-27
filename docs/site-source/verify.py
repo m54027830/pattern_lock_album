@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import content_en
-from build import LANGUAGES, LABELS, pages_for, SOURCE
+from build import FAVICON, HEADER_ICON, LANGUAGES, LABELS, pages_for, SOURCE
 import json
 
 ROOT = Path(__file__).resolve().parent.parent / 'site'
@@ -38,12 +38,16 @@ class Page(HTMLParser):
         if tag == 'html': self.lang=attrs.get('lang')
         if tag == 'h1': self.h1+=1
         if 'id' in attrs: self.ids.append(attrs['id'])
-        if 'href' in attrs: self.links.append(attrs['href'])
+        if tag == 'link' and attrs.get('rel') == 'icon':
+            assert attrs.get('href') == FAVICON, (self.path, 'unexpected favicon')
+        elif 'href' in attrs:
+            self.links.append(attrs['href'])
         if 'data-language-link' in attrs: self.language_links.append(attrs)
         if tag == 'link' and attrs.get('rel') == 'alternate': self.alternates.append(attrs)
         for key in ('aria-labelledby','aria-describedby'):
             self.refs.extend(attrs.get(key,'').split())
-        if 'src' in attrs: raise AssertionError((self.path,'unexpected external resource',attrs['src']))
+        if 'src' in attrs:
+            assert tag == 'img' and attrs.get('class') == 'brand-mark' and attrs['src'] == HEADER_ICON, (self.path, 'unexpected image source')
         if tag == 'form': assert 'action' not in attrs, (self.path,'unexpected submission')
 
     def handle_startendtag(self,tag,attrs):

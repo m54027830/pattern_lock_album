@@ -1,8 +1,7 @@
 #!/usr/bin/env swift
 import Foundation
 
-// Use the same artwork renderer for the primary icon and its Classic preview.
-// This keeps regeneration from restoring an older, mismatched icon.
+// Refresh the picker, in-app, and web images from the approved primary icon.
 let generator = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
     .appending(path: "generate-alternate-app-icons.swift")
 let process = Process()

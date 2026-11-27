@@ -24,8 +24,8 @@ struct VaultAccessGate<Content: View>: View {
                         Image(systemName: "lock.icloud").font(.largeTitle)
                         Text(error).multilineTextAlignment(.center)
                         Button(String(localized: "Try again")) { revision += 1 }
-                    } else { ProgressView(String(localized: "Checking vault access…")) }
-                    Button(String(localized: "Lock vault"), action: lock)
+                    } else { ProgressView(String(localized: "Checking folder access…")) }
+                    Button(String(localized: "Lock folder"), action: lock)
                 }.padding(32).frame(maxWidth: .infinity, maxHeight: .infinity).background(AlbumTheme.background)
             }
         }

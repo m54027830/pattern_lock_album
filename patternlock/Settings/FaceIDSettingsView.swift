@@ -21,24 +21,24 @@ struct FaceIDSettingsView: View {
                 Toggle(String(localized: "Require \(DeviceBiometrics.name) after pattern"), isOn: $requireFaceID)
                     .accessibilityIdentifier("requireFaceID")
             } header: { Text(DeviceBiometrics.name) } footer: {
-                Text(String(localized: "Your pattern selects a vault. When enabled, \(DeviceBiometrics.name) must succeed before its photos and folders appear. The device passcode cannot replace this check."))
+                Text(String(localized: "Your pattern selects a folder. When enabled, \(DeviceBiometrics.name) must succeed before its photos and subfolders appear. The device passcode cannot replace this check."))
             }
             Section {
-                Picker(String(localized: "Dummy vault"), selection: $dummyVaultID) {
+                Picker(String(localized: "Dummy folder"), selection: $dummyVaultID) {
                     Text(String(localized: "Not set")).tag(nil as String?)
                     ForEach(available) { vault in Text(vault.name).tag(Optional(vault.id)) }
                 }.accessibilityIdentifier("dummyVaultPicker")
                 if available.isEmpty {
-                    Text(String(localized: "Create another vault from the library’s vault menu, then choose it here."))
+                    Text(String(localized: "Create another folder from the library’s folder menu, then choose it here."))
                         .font(.subheadline).foregroundStyle(AlbumTheme.secondary)
                 }
             } header: { Text(String(localized: "What to show instead")) } footer: {
-                Text(String(localized: "If \(DeviceBiometrics.name) fails, is cancelled, or is unavailable, this vault is shown. That does not activate duress, remove access, rotate recovery phrases, or stop backups. A dummy session can browse its media but cannot change vault settings or create vaults. Unlock its own pattern for full access."))
+                Text(String(localized: "If \(DeviceBiometrics.name) fails, is cancelled, or is unavailable, this folder is shown. That does not activate duress, remove access, rotate recovery phrases, or stop backups. A dummy session can browse its media but cannot change folder settings or create folders. Unlock its own pattern for full access."))
             }
             Section {
                 Text(isDuressVault
-                     ? String(localized: "Duress is enabled for this pattern. A duress unlock keeps the selected dummy vault (or this vault if none is selected) and removes access to all other vaults on this device, including this one when a different dummy is selected. \(DeviceBiometrics.name) failure never performs those actions.")
-                     : String(localized: "The same dummy vault is displayed if you separately enable and use duress. Choosing a dummy here does not enable duress."))
+                     ? String(localized: "Duress is enabled for this pattern. A duress unlock keeps the selected dummy folder (or this folder if none is selected) and removes access to all other folders on this device, including this one when a different dummy is selected. \(DeviceBiometrics.name) failure never performs those actions.")
+                     : String(localized: "The same dummy folder is displayed if you separately enable and use duress. Choosing a dummy here does not enable duress."))
                     .font(.subheadline)
             } header: { Text(String(localized: "Duress")) }
             Section {
@@ -52,12 +52,12 @@ struct FaceIDSettingsView: View {
                 .disabled(requireFaceID && dummy == nil)
                 .accessibilityIdentifier("saveFaceIDSettings")
             } footer: {
-                Text(requireFaceID && dummy == nil ? String(localized: "Choose a dummy vault before turning on \(DeviceBiometrics.name).") : String(localized: "Confirm your current pattern to save. Selecting a different dummy also requires its pattern. Enabling or removing \(DeviceBiometrics.name) protection requires a successful \(DeviceBiometrics.name) check."))
+                Text(requireFaceID && dummy == nil ? String(localized: "Choose a dummy folder before turning on \(DeviceBiometrics.name).") : String(localized: "Confirm your current pattern to save. Selecting a different dummy also requires its pattern. Enabling or removing \(DeviceBiometrics.name) protection requires a successful \(DeviceBiometrics.name) check."))
             }
         }
         .disabled(!loaded)
         .scrollContentBackground(.hidden).background(AlbumTheme.background)
-        .navigationTitle(String(localized: "\(DeviceBiometrics.name) & dummy vault")).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(String(localized: "\(DeviceBiometrics.name) & dummy folder")).navigationBarTitleDisplayMode(.inline)
         .task {
             do {
                 let settings = try await authenticator.settings(for: vault.id)
@@ -101,7 +101,7 @@ private struct FaceIDSettingsConfirmationView: View {
                         .font(.system(size: 35, weight: .light)).foregroundStyle(AlbumTheme.accent)
                     Text(confirmingDummy ? String(localized: "Confirm the pattern for “\(dummy?.name ?? "")”") : String(localized: "Confirm the pattern for “\(vault.name)”"))
                         .font(.headline).multilineTextAlignment(.center)
-                    Text(confirmingDummy ? String(localized: "This allows the selected vault to be shown without its pattern when \(DeviceBiometrics.name) fails or duress is used.") : String(localized: "This only updates settings. Confirming a duress pattern here does not activate duress."))
+                    Text(confirmingDummy ? String(localized: "This allows the selected folder to be shown without its pattern when \(DeviceBiometrics.name) fails or duress is used.") : String(localized: "This only updates settings. Confirming a duress pattern here does not activate duress."))
                         .font(.subheadline).foregroundStyle(AlbumTheme.secondary).multilineTextAlignment(.center)
                     PatternGridView(side: max(0, min(300, geometry.size.width - 48)), isEnabled: !busy, revision: revision, isDrawing: $isDrawing, completed: submit)
                     if busy { ProgressView(String(localized: "Confirming access…")) }

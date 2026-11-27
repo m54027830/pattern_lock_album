@@ -15,7 +15,7 @@ struct CloudBackupSettingsView: View {
     var body: some View {
         Form {
             Section {
-                Text(String(localized: "Keep an encrypted copy of this vault in your iCloud account. Photos, videos, folders, and names are encrypted before upload. Your recovery phrase is required to restore."))
+                Text(String(localized: "Keep an encrypted copy of this folder in your iCloud account. Photos, videos, subfolders, and names are encrypted before upload. Your recovery phrase is required to restore."))
                 if let configuration {
                     LabeledContent(String(localized: "iCloud backup"), value: String(localized: "On"))
                     if let date = configuration.lastCompleted {
@@ -24,7 +24,7 @@ struct CloudBackupSettingsView: View {
                     Button(String(localized: "Back up now"), systemImage: "icloud.and.arrow.up") { run { try await cloud.synchronize(vault: vault, store: store, force: true) } }
                     Button(String(localized: "Turn off and delete cloud backup"), role: .destructive) { disabling = true }
                 } else {
-                    SecureField(String(localized: "This vault’s recovery phrase"), text: $phrase)
+                    SecureField(String(localized: "This folder’s recovery phrase"), text: $phrase)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                         .clipboardPasteButton(text: $phrase, belowField: true)
                         .disabled(!hasRecovery)
@@ -41,15 +41,15 @@ struct CloudBackupSettingsView: View {
                 Text(String(localized: "Encrypted iCloud backup"))
             } footer: {
                 if loaded && !hasRecovery {
-                    Text(String(localized: "Set up a recovery phrase in vault settings before enabling iCloud backup."))
+                    Text(String(localized: "Set up a recovery phrase in folder settings before enabling iCloud backup."))
                 }
-                Text(String(localized: "Backup is off until you enable it for this vault. While the vault is open, changes upload automatically. Reopen it to retry interrupted uploads. Keep your recovery phrase somewhere outside this phone."))
+                Text(String(localized: "Backup is off until you enable it for this folder. While the folder is open, changes upload automatically. Reopen it to retry interrupted uploads. Keep your recovery phrase somewhere outside this phone."))
             }
             if busy || cloud.busyVaults.contains(vault.id) { Section { ProgressView(String(localized: "Updating iCloud…")) } }
             if let message = error ?? cloud.errors[vault.id] { Section { Text(message).foregroundStyle(.red) } }
             if let message = cloud.deletionError {
                 Section {
-                    Text(String(localized: "Cloud removal is pending. PatternVault will retry when it can reach iCloud."))
+                    Text(String(localized: "Cloud removal is pending. Private Folder will retry when it can reach iCloud."))
                     Text(message).font(.caption).foregroundStyle(.secondary)
                     Button(String(localized: "Try again")) { run { await cloud.processDeletions() } }
                 }
@@ -59,9 +59,9 @@ struct CloudBackupSettingsView: View {
         .scrollContentBackground(.hidden).background(AlbumTheme.background)
         .navigationTitle(String(localized: "iCloud backup")).navigationBarTitleDisplayMode(.inline)
         .task { await reload() }
-        .confirmationDialog(String(localized: "Delete this vault’s iCloud backup?"), isPresented: $disabling, titleVisibility: .visible) {
+        .confirmationDialog(String(localized: "Delete this folder’s iCloud backup?"), isPresented: $disabling, titleVisibility: .visible) {
             Button(String(localized: "Turn off and delete cloud backup"), role: .destructive) { run { try await cloud.disableBackup(vaultID: vault.id) } }
-        } message: { Text(String(localized: "The local vault stays on this device. Its cloud backup will be removed when iCloud is available, and future backups will stop.")) }
+        } message: { Text(String(localized: "The local folder stays on this device. Its cloud backup will be removed when iCloud is available, and future backups will stop.")) }
     }
 
     private func reload() async {
@@ -106,11 +106,11 @@ struct VaultSharingSettingsView: View {
         Form {
             if purchases.status == .free {
                 Section {
-                    Label(String(localized: "Sharing requires PatternVault Pro"), systemImage: "lock.fill")
+                    Label(String(localized: "Sharing requires Private Folder Pro"), systemImage: "lock.fill")
                         .font(.headline).foregroundStyle(AlbumTheme.ink)
-                    Text(String(localized: "Unlock vault sharing with a one-time purchase. Opening a shared vault is free."))
+                    Text(String(localized: "Unlock folder sharing with a one-time purchase. Opening a shared folder is free."))
                         .font(.subheadline).foregroundStyle(AlbumTheme.secondary)
-                    Button(String(localized: "View PatternVault Pro")) { showingPurchase = true }
+                    Button(String(localized: "View Private Folder Pro")) { showingPurchase = true }
                 }.accessibilityIdentifier("sharingPurchaseNotice")
             }
             Section {
@@ -148,8 +148,8 @@ struct VaultSharingSettingsView: View {
                 }
                 .disabled(busy || cloud.busyVaults.contains(vault.id) || purchases.status == .checking)
                 .accessibilityIdentifier("createSharingPhrase")
-            } header: { Text(String(localized: "Share this vault")) } footer: {
-                Text(String(localized: "Creating shares requires PatternVault Pro. Opening a shared vault is free. Each phrase can be claimed by one Apple Account. Create a separate phrase for each person."))
+            } header: { Text(String(localized: "Share this folder")) } footer: {
+                Text(String(localized: "Creating shares requires Private Folder Pro. Opening a shared folder is free. Each phrase can be claimed by one Apple Account. Create a separate phrase for each person."))
             }
             if let phrase {
                 Section {
@@ -164,7 +164,7 @@ struct VaultSharingSettingsView: View {
                 Section {
                     ForEach(shares) { share in
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(share.label.isEmpty ? String(localized: "Shared vault") : share.label)
+                            Text(share.label.isEmpty ? String(localized: "Shared folder") : share.label)
                             if let completed = share.lastCompleted { Text(completed.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary) }
                             Button(String(localized: "Revoke access"), role: .destructive) { revoking = share }
                         }
@@ -176,7 +176,7 @@ struct VaultSharingSettingsView: View {
             if let error { Section { Text(error).foregroundStyle(.red) } }
             if cloud.deletionError != nil {
                 Section {
-                    Text(String(localized: "Revocation is pending. PatternVault will retry when it can reach iCloud."))
+                    Text(String(localized: "Revocation is pending. Private Folder will retry when it can reach iCloud."))
                     Button(String(localized: "Try again")) { run { await cloud.processDeletions() } }
                 }
             }
@@ -195,7 +195,7 @@ struct VaultSharingSettingsView: View {
             if let share = revoking {
                 Button(String(localized: "Revoke access"), role: .destructive) { run { try await cloud.revoke(vaultID: vault.id, shareID: share.id); phrase = nil } }
             }
-        } message: { Text(String(localized: "Revocation takes effect when iCloud receives it. Copies already saved outside PatternVault cannot be removed.")) }
+        } message: { Text(String(localized: "Revocation takes effect when iCloud receives it. Copies already saved outside Private Folder cannot be removed.")) }
     }
 
     private func reload() async {
@@ -230,24 +230,24 @@ struct JoinSharedVaultView: View {
         Form {
             if installed {
                 Section {
-                    Label(String(localized: "Shared vault added"), systemImage: "checkmark.shield")
+                    Label(String(localized: "Shared folder added"), systemImage: "checkmark.shield")
                     Text(String(localized: "Use your new pattern to open it. An internet connection is required to check access."))
                     Button(String(localized: "Done")) { onJoined?(); dismiss() }
                 }
             } else if let prepared, joined != nil {
                 Section {
-                    Label(String(localized: "Read-only shared vault"), systemImage: "person.2")
-                    Text(String(localized: "Files: \(prepared.snapshot.items.count) · Folders: \(prepared.snapshot.folders.count)"))
+                    Label(String(localized: "Read-only shared folder"), systemImage: "person.2")
+                    Text(String(localized: "Files: \(prepared.snapshot.items.count) · Subfolders: \(prepared.snapshot.folders.count)"))
                 }
                 Section {
-                    TextField(String(localized: "Vault name"), text: $name)
+                    TextField(String(localized: "Folder name"), text: $name)
                         .autocorrectionDisabled()
                         .accessibilityIdentifier("sharedVaultName")
                     if let nameError { Text(nameError).foregroundStyle(.red) }
                 } header: {
-                    Text(String(localized: "Vault name"))
+                    Text(String(localized: "Folder name"))
                 } footer: {
-                    Text(String(localized: "Choose a unique name on this device (1–40 characters). The owner’s vault name stays the same."))
+                    Text(String(localized: "Choose a unique name on this device (1–40 characters). The owner’s folder name stays the same."))
                 }
                 .disabled(busy)
                 Section {
@@ -256,10 +256,10 @@ struct JoinSharedVaultView: View {
                 }
             } else {
                 Section {
-                    Text(String(localized: "Enter the sharing phrase from the vault’s owner. This is different from a recovery phrase. Claiming ties the invitation to your current Apple Account."))
+                    Text(String(localized: "Enter the sharing phrase from the folder’s owner. This is different from a recovery phrase. Claiming ties the invitation to your current Apple Account."))
                     SecureField(String(localized: "Sharing phrase"), text: $phrase).textInputAutocapitalization(.never).autocorrectionDisabled()
                         .clipboardPasteButton(text: $phrase, belowField: true)
-                    Button(String(localized: "Join shared vault"), systemImage: "person.badge.plus") {
+                    Button(String(localized: "Join shared folder"), systemImage: "person.badge.plus") {
                         busy = true; error = nil
                         Task {
                             do {
@@ -270,16 +270,16 @@ struct JoinSharedVaultView: View {
                         }
                     }.disabled(phrase.isEmpty || busy)
                 }
-                if busy { Section { ProgressView(String(localized: "Opening shared vault…")) } }
+                if busy { Section { ProgressView(String(localized: "Opening shared folder…")) } }
             }
             if let error { Section { Text(error).foregroundStyle(.red) } }
         }
         .scrollContentBackground(.hidden).background(AlbumTheme.background)
-        .navigationTitle(String(localized: "Join shared vault")).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(String(localized: "Join shared folder")).navigationBarTitleDisplayMode(.inline)
         .onChange(of: name) { _, _ in nameError = nil }
         .navigationDestination(isPresented: $choosingPattern) {
             if let prepared, let joined {
-                PatternSetupView(title: String(localized: "Shared vault pattern"), needsCurrentPattern: false, vaultName: $name) { _, pattern in
+                PatternSetupView(title: String(localized: "Shared folder pattern"), needsCurrentPattern: false, vaultName: $name) { _, pattern in
                     let vault = Vault(id: UUID().uuidString, name: name.trimmingCharacters(in: .whitespacesAndNewlines))
                     try await PatternAuthenticator.shared.installRestoredVault(vault, pattern: pattern, preparedDirectory: prepared.directory, directory: URL.applicationSupportDirectory.appending(path: "Vaults"), lease: prepared.lease, joinedShare: joined)
                     choosingPattern = false

@@ -23,11 +23,11 @@ struct PatternLockView: View {
 
     private var subtitle: String {
         switch lock.stage {
-        case .nameVault: String(localized: "Give your new vault a name.\nIts photos and folders stay separate.")
+        case .nameVault: String(localized: "Give your new folder a name.\nIts photos and subfolders stay separate.")
         case .create: lock.isCreatingVault ? String(localized: "Choose a unique pattern for \(lock.vaultName).\nConnect at least 4 dots.") : String(localized: "Draw a pattern to lock your library.\nConnect at least 4 dots.")
         case .confirm: String(localized: "Draw the same pattern again\nto make sure you remember it.")
-        case .locked: String(localized: "Draw a pattern to open its vault.")
-        case .faceID: String(localized: "Use \(DeviceBiometrics.name) to open your vault.")
+        case .locked: String(localized: "Draw a pattern to open its folder.")
+        case .faceID: String(localized: "Use \(DeviceBiometrics.name) to open your folder.")
         case .unavailable: String(localized: "We couldn’t access your saved pattern.")
         default: String(localized: "Getting your lock ready…")
         }
@@ -39,7 +39,7 @@ struct PatternLockView: View {
                 VStack(spacing: 0) {
                     HStack(spacing: 10) {
                         PatternMark()
-                        Text("PatternVault").font(.system(size: 11, weight: .semibold, design: .monospaced)).tracking(3)
+                        Text("Private Folder").font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     .foregroundStyle(AlbumTheme.ink)
                     .frame(maxWidth: .infinity)
@@ -92,7 +92,7 @@ struct PatternLockView: View {
                                 .padding(.top, lock.stage == .locked ? 30 : 20)
                             } else if lock.stage == .nameVault {
                                 VStack(alignment: .leading, spacing: 16) {
-                                    Text(String(localized: "Vault name")).font(.subheadline.weight(.semibold)).foregroundStyle(AlbumTheme.ink)
+                                    Text(String(localized: "Folder name")).font(.subheadline.weight(.semibold)).foregroundStyle(AlbumTheme.ink)
                                     TextField(String(localized: "e.g. Travel, Family, Personal"), text: $lock.vaultName)
                                         .focused($nameFocused)
                                         .textInputAutocapitalization(.words)
@@ -132,7 +132,7 @@ struct PatternLockView: View {
                             .font(.subheadline.weight(.medium)).padding(.vertical, 15)
                             .disabled(lock.isBusy).accessibilityIdentifier("restartPatternSetup")
                     } else if lock.stage == .create && lock.isCreatingVault {
-                        Button(String(localized: "Edit vault name")) { lock.editVaultName() }
+                        Button(String(localized: "Edit folder name")) { lock.editVaultName() }
                             .font(.subheadline.weight(.medium)).padding(.vertical, 15)
                     } else if lock.stage == .create {
                         Text(String(localized: "Choose a pattern you’ll remember."))
@@ -143,12 +143,12 @@ struct PatternLockView: View {
                     if !lock.isCreatingVault && [.locked, .create, .unavailable].contains(lock.stage) {
                         VStack(spacing: 4) {
                             if lock.stage != .create {
-                                Button(String(localized: "Recover vault")) { showingRecovery = true }
+                                Button(String(localized: "Recover folder")) { showingRecovery = true }
                                     .frame(minHeight: 44)
                             }
                             Button(String(localized: "Restore from iCloud")) { showingRestore = true }
                                 .frame(minHeight: 44)
-                            Button(String(localized: "Join shared vault")) { showingJoin = true }
+                            Button(String(localized: "Join shared folder")) { showingJoin = true }
                                 .frame(minHeight: 44)
                         }.font(.caption).padding(.bottom, 20).disabled(lock.isBusy)
                     }

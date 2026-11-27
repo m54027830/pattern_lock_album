@@ -18,7 +18,7 @@ struct PatternSetupView: View {
 
     private var needsCurrent: Bool { needsCurrentPattern && current.isEmpty }
     private var instruction: String {
-        if needsCurrent { return String(localized: "Draw this vault’s current pattern.") }
+        if needsCurrent { return String(localized: "Draw this folder’s current pattern.") }
         return proposed.isEmpty ? String(localized: "Draw a new pattern with at least 4 dots.") : String(localized: "Draw the new pattern again to confirm.")
     }
 
@@ -28,8 +28,8 @@ struct PatternSetupView: View {
                 VStack(spacing: 24) {
                     if let vaultName {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(String(localized: "Vault name")).font(.subheadline.weight(.semibold))
-                            TextField(String(localized: "Vault name"), text: vaultName)
+                            Text(String(localized: "Folder name")).font(.subheadline.weight(.semibold))
+                            TextField(String(localized: "Folder name"), text: vaultName)
                                 .textFieldStyle(.roundedBorder)
                                 .autocorrectionDisabled()
                                 .submitLabel(.done)
@@ -148,7 +148,7 @@ struct RecoveryPhraseSettingsView: View {
                         .clipboardPasteButton(text: $phrase, belowField: true)
                 }
             } header: { Text(generated ? String(localized: "New recovery phrase") : String(localized: "Custom recovery phrase")) } footer: {
-                Text(String(localized: "Keep this phrase somewhere safe outside PatternVault. Anyone with it can reset this vault’s pattern and open backups made with it. Custom phrases are only as strong as the words you choose."))
+                Text(String(localized: "Keep this phrase somewhere safe outside Private Folder. Anyone with it can reset this folder’s pattern and open backups made with it. Custom phrases are only as strong as the words you choose."))
             }
             Section {
                 SecureField(String(localized: "Repeat the whole phrase"), text: $confirmation)
@@ -161,7 +161,7 @@ struct RecoveryPhraseSettingsView: View {
             if let error { Section { Text(error).foregroundStyle(.red) } }
             Section {
                 NavigationLink(String(localized: "Confirm and save phrase")) {
-                    PatternAuthorizationView(title: String(localized: "Save recovery phrase"), detail: String(localized: "This replaces this vault’s previous recovery phrase.")) { pattern in
+                    PatternAuthorizationView(title: String(localized: "Save recovery phrase"), detail: String(localized: "This replaces this folder’s previous recovery phrase.")) { pattern in
                         try await authenticator.setRecoveryPhrase(vaultID: vault.id, phrase: phrase, currentPattern: pattern)
                         completion(); dismiss()
                     }
@@ -206,7 +206,7 @@ struct PendingRecoveryPhraseView: View {
             } else {
                 Section {
                     Text(phrase).font(.system(.body, design: .monospaced)).textSelection(.enabled).privacySensitive()
-                } footer: { Text(String(localized: "Save this phrase outside PatternVault. Your previous phrase no longer recovers this vault. Existing backup files still use their original phrases.")) }
+                } footer: { Text(String(localized: "Save this phrase outside Private Folder. Your previous phrase no longer recovers this folder. Existing backup files still use their original phrases.")) }
                 Section {
                     SecureField(String(localized: "Repeat the whole phrase"), text: $confirmation)
                         .textInputAutocapitalization(.never).autocorrectionDisabled().privacySensitive()

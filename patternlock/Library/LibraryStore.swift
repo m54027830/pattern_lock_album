@@ -223,7 +223,7 @@ final class LibraryStore {
             let photoError = error as NSError
             // Cancelling the system confirmation is a normal choice to keep the originals.
             if photoError.domain == PHPhotosErrorDomain && photoError.code == PHPhotosError.Code.userCancelled.rawValue { return }
-            errorMessage = String(localized: "Couldn’t delete originals. \(error.localizedDescription) Your vault copies were kept.")
+            errorMessage = String(localized: "Couldn’t delete originals. \(error.localizedDescription) The copies in your folder were kept.")
         }
     }
 

@@ -7,7 +7,7 @@ import XCTest
     func testNameRemainsEditableOnThePatternScreen() async throws {
         var name = "Personal"
         let host = UIHostingController(rootView: NavigationStack {
-            PatternSetupView(title: "Shared vault pattern", needsCurrentPattern: false,
+            PatternSetupView(title: "Shared folder pattern", needsCurrentPattern: false,
                              vaultName: Binding(get: { name }, set: { name = $0 })) { _, _ in
                 XCTFail("Editing the name must not install the vault")
             }

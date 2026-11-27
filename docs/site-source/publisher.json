@@ -1,10 +1,11 @@
 {
-  "app_name": "PatternVault",
+  "app_name": "Private Folder",
+  "localized_app_names": {"ja": "Private Folder　鍵付きフォルダ"},
   "developer_name": "Studio M.",
   "company_name": "Green Monster",
   "support_email": null,
   "developer_country": "Japan",
-  "updated": "2026-11-15",
+  "updated": "2026-11-27",
   "app_version": "1.0.0",
   "source_commit": "096039ac9044b2626f3887757a698519acc71bf1",
   "support_email_status": "TBD"

@@ -85,7 +85,7 @@ struct VaultCameraView: View {
                 Spacer()
                 Image(systemName: "lock.fill").accessibilityHidden(true)
             }.padding()
-            Text(String(localized: "Saved only to this vault, never to Photos."))
+            Text(String(localized: "Saved only to this folder, never to Photos."))
                 .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 .padding(.horizontal).padding(.bottom, 10)
             Picker(String(localized: "Camera mode"), selection: Binding(get: { cameraScene.mode }, set: { mode in reloadCamera { $0.mode = mode } })) {
@@ -232,7 +232,7 @@ struct VaultCameraView: View {
         let camera = await permission(for: .video)
         guard !Task.isCancelled, !closed, requestedScene == cameraScene else { return }
         guard camera else {
-            permissionMessage = String(localized: "Allow camera access in Settings to capture directly into your vault.")
+            permissionMessage = String(localized: "Allow camera access in Settings to capture directly into your folder.")
             return
         }
         if requestedScene.mode == .video {

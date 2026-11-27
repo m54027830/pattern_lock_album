@@ -21,7 +21,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		375C793A30918C8500A5C58A /* PatternVault.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PatternVault.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		375C793A30918C8500A5C58A /* Private Folder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Private Folder.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000001 /* patternlockTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = patternlockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B20000000000000000000001 /* StoreKit/Pattern.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = StoreKit/Pattern.storekit; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
@@ -70,7 +70,7 @@
 		375C793B30918C8500A5C58A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				375C793A30918C8500A5C58A /* PatternVault.app */,
+				375C793A30918C8500A5C58A /* Private Folder.app */,
 				A10000000000000000000001 /* patternlockTests.xctest */,
 			);
 			name = Products;
@@ -96,7 +96,7 @@
 			);
 			name = patternlock;
 			productName = patternlock;
-			productReference = 375C793A30918C8500A5C58A /* PatternVault.app */;
+			productReference = 375C793A30918C8500A5C58A /* Private Folder.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A10000000000000000000008 /* patternlockTests */ = {
@@ -342,18 +342,18 @@
 				CODE_SIGN_ENTITLEMENTS = patternlock/patternlock.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = K9VR4GV3NX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Configuration/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = PatternVault;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos and videos directly into your vault without saving them to Photos.";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "Require Face ID after your pattern to open protected vaults.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record sound for videos saved directly into your vault.";
+				INFOPLIST_KEY_CFBundleDisplayName = "Private Folder";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos and videos directly into your folder without saving them to Photos.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Require Face ID after your pattern to open protected folders.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record sound for videos saved directly into your folder.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save the photos and videos you choose to your Photos library.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Delete original photos and videos from Photos only when you choose, after copies are saved in your vault.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Delete original photos and videos from Photos only when you choose, after copies are saved in your folder.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -366,7 +366,7 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = jp.gm.patternlock;
 				PRODUCT_MODULE_NAME = patternlock;
-				PRODUCT_NAME = PatternVault;
+				PRODUCT_NAME = "Private Folder";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "patternlock Development (matt)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -390,18 +390,18 @@
 				CODE_SIGN_ENTITLEMENTS = patternlock/patternlock.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = K9VR4GV3NX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Configuration/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = PatternVault;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos and videos directly into your vault without saving them to Photos.";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "Require Face ID after your pattern to open protected vaults.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record sound for videos saved directly into your vault.";
+				INFOPLIST_KEY_CFBundleDisplayName = "Private Folder";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos and videos directly into your folder without saving them to Photos.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Require Face ID after your pattern to open protected folders.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record sound for videos saved directly into your folder.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save the photos and videos you choose to your Photos library.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Delete original photos and videos from Photos only when you choose, after copies are saved in your vault.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Delete original photos and videos from Photos only when you choose, after copies are saved in your folder.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -414,7 +414,7 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = jp.gm.patternlock;
 				PRODUCT_MODULE_NAME = patternlock;
-				PRODUCT_NAME = PatternVault;
+				PRODUCT_NAME = "Private Folder";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "patternlock AppStore (matt)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -445,7 +445,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PatternVault.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PatternVault";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Private Folder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Private Folder";
 			};
 			name = Debug;
 		};
@@ -467,7 +467,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PatternVault.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PatternVault";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Private Folder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Private Folder";
 			};
 			name = Release;
 		};

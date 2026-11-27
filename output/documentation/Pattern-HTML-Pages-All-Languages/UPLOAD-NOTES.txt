@@ -1,10 +1,10 @@
-PatternVault HTML documentation — all seven app languages
+Private Folder HTML documentation — all seven app languages
 
 Publisher: Green Monster (developer: Studio M.)
 Country: Japan
 Support email: TBD
 App version: 1.0.0
-Reviewed: 2026-11-15
+Documentation updated: 2026-11-27
 
 STATUS
 Public support email remains TBD. The pages show a localized draft notice
@@ -56,9 +56,9 @@ This rebuilds docs/site/, checks every internal link and all seven app locales,
 and recreates the archive. Supplying the email removes draft notices on rebuild.
 
 PACKAGE
-Pattern-HTML-Pages-All-Languages.zip is the current package. The earlier
-Pattern-HTML-Pages-EN-JA.zip filename is refreshed as a compatibility copy of the
-same complete seven-language archive, so the earlier download link stays usable.
+Private-Folder-HTML-Pages-All-Languages.zip is the current package. The earlier
+Pattern-HTML-Pages-All-Languages.zip and Pattern-HTML-Pages-EN-JA.zip filenames
+also contain the current seven-language archive for existing download links.
 
 EDITORIAL REVIEW
 Confirm business/support practices and actual App Store license configuration.

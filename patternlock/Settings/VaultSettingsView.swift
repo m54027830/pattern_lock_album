@@ -27,7 +27,7 @@ struct VaultSettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Button { renaming = true } label: { valueRow(String(localized: "Vault name"), value: vault.name) }
+                    Button { renaming = true } label: { valueRow(String(localized: "Folder name"), value: vault.name) }
                     valueRow(String(localized: "Files"), value: String(localized: "\(store.snapshot.items.count)"))
                     valueRow(String(localized: "Storage used"), value: storageBytes.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? String(localized: "Calculating…"))
                 } header: { Text(String(localized: "Details")) }
@@ -47,10 +47,10 @@ struct VaultSettingsView: View {
                     NavigationLink {
                         FaceIDSettingsView(vault: vault, authenticator: authenticator) { revision += 1 }
                     } label: {
-                        valueRow(String(localized: "\(DeviceBiometrics.name) & dummy vault"), value: requiresFaceID ? String(localized: "On") : String(localized: "Off"), icon: DeviceBiometrics.symbol)
+                        valueRow(String(localized: "\(DeviceBiometrics.name) & dummy folder"), value: requiresFaceID ? String(localized: "On") : String(localized: "Off"), icon: DeviceBiometrics.symbol)
                     }
                 } header: { Text(String(localized: "Access")) } footer: {
-                    Text(String(localized: "Add \(DeviceBiometrics.name) after your pattern and choose which vault to show if it fails. Failed \(DeviceBiometrics.name) never activates duress."))
+                    Text(String(localized: "Add \(DeviceBiometrics.name) after your pattern and choose which folder to show if it fails. Failed \(DeviceBiometrics.name) never activates duress."))
                 }
 
                 if !store.isReadOnly {
@@ -67,21 +67,21 @@ struct VaultSettingsView: View {
                         if backupsDisabled {
                             Text(String(localized: "Cloud backup and sharing are stopped on this device after a duress unlock."))
                         } else if !hasRecovery {
-                            Text(String(localized: "Set up a recovery phrase in vault settings before enabling backup or exporting a file."))
+                            Text(String(localized: "Set up a recovery phrase in folder settings before enabling backup or exporting a file."))
                         }
                     }
                     Section {
                         NavigationLink { VaultSharingSettingsView(vault: vault, store: store) } label: {
-                            valueRow(String(localized: "Share this vault"), value: purchases.isUnlimited ? "" : String(localized: "Pro"), icon: "person.2")
+                            valueRow(String(localized: "Share this folder"), value: purchases.isUnlimited ? "" : String(localized: "Pro"), icon: "person.2")
                         }.disabled(backupsDisabled)
                         NavigationLink { JoinSharedVaultView() } label: {
-                            Label(String(localized: "Join shared vault"), systemImage: "person.badge.plus")
+                            Label(String(localized: "Join shared folder"), systemImage: "person.badge.plus")
                         }.disabled(backupsDisabled)
                     } header: { Text(String(localized: "Sharing")) }
                 } else {
                     Section {
-                        Label(String(localized: "Read-only shared vault"), systemImage: "person.2")
-                        Text(String(localized: "Only the owner can change the contents. Removing this vault from your device does not delete the owner’s vault."))
+                        Label(String(localized: "Read-only shared folder"), systemImage: "person.2")
+                        Text(String(localized: "Only the owner can change the contents. Removing this folder from your device does not delete the owner’s folder."))
                     }
                 }
 
@@ -99,17 +99,17 @@ struct VaultSettingsView: View {
                         RecoveryPhraseSettingsView(vault: vault, generated: false, authenticator: authenticator) { revision += 1 }
                     } label: { Label(String(localized: "Set custom recovery phrase"), systemImage: "text.word.spacing") }
                 } header: { Text(String(localized: "Recovery")) } footer: {
-                    Text(String(localized: "A recovery phrase can reset a forgotten pattern. Keep it outside the app. After a duress unlock, save the new phrase here. Your previous phrase no longer opens this vault."))
+                    Text(String(localized: "A recovery phrase can reset a forgotten pattern. Keep it outside the app. After a duress unlock, save the new phrase here. Your previous phrase no longer opens this folder."))
                 }
 
                 if !store.isReadOnly { Section {
                     NavigationLink {
                         DuressSetupView(vault: vault, enabled: isDuressVault, authenticator: authenticator) { revision += 1 }
                     } label: {
-                        valueRow(String(localized: "Use a duress vault"), value: isDuressVault ? String(localized: "On") : String(localized: "Off"), icon: "person.crop.rectangle")
+                        valueRow(String(localized: "Use a duress folder"), value: isDuressVault ? String(localized: "On") : String(localized: "Off"), icon: "person.crop.rectangle")
                     }
                     Button(String(localized: "What’s this?"), systemImage: "questionmark.circle") { showDuressInfo = true }
-                } header: { Text(String(localized: "Duress vault")) } }
+                } header: { Text(String(localized: "Duress folder")) } }
 
                 Section {
                     NavigationLink {
@@ -127,15 +127,15 @@ struct VaultSettingsView: View {
 
                 Section {
                     Button { showingPurchase = true } label: {
-                        valueRow("PatternVault Pro",
+                        valueRow(String(localized: "Private Folder Pro"),
                                  value: purchases.access.isProTestingEnabled ? "Debug" : (purchases.isUnlimited ? String(localized: "Purchased") : String(localized: "Unlock once")),
                                  icon: "sparkles")
                     }
                     if !purchases.isUnlimited {
-                        valueRow(String(localized: "Free album usage"), value: String(localized: "\(store.snapshot.items.count) / 5 items"))
+                        valueRow(String(localized: "Free folder usage"), value: String(localized: "\(store.snapshot.items.count) / 5 items"))
                     }
                 } header: { Text(String(localized: "Purchase")) } footer: {
-                    Text(String(localized: "Free: 3 vaults with 5 items each. PatternVault Pro removes both limits and unlocks vault sharing. One purchase. No subscription."))
+                    Text(String(localized: "Free: 3 folders with 5 items each. Private Folder Pro removes both limits and unlocks folder sharing. One purchase. No subscription."))
                     #if DEBUG
                     if purchases.access.isProTestingEnabled {
                         Text(verbatim: "Pro testing is enabled for this Debug build. No purchase was made.")
@@ -146,13 +146,13 @@ struct VaultSettingsView: View {
                 Section {
                     NavigationLink {
                         DeleteVaultView(vault: vault, store: store, authenticator: authenticator) { onDeleted(); dismiss() }
-                    } label: { Label(String(localized: "Delete this vault"), systemImage: "trash").foregroundStyle(.red) }
-                } footer: { Text(String(localized: "Deletes local files and credentials. For an owned vault, its configured cloud backup and shares are also removed when iCloud is available. Other vaults, Photos originals, and exported backup files remain.")) }
+                    } label: { Label(String(localized: "Delete this folder"), systemImage: "trash").foregroundStyle(.red) }
+                } footer: { Text(String(localized: "Deletes local files and credentials. For an owned folder, its configured cloud backup and shares are also removed when iCloud is available. Other folders, Photos originals, and exported backup files remain.")) }
             }
             .disabled(!isLoaded || store.isBusy)
             .scrollContentBackground(.hidden).background(AlbumTheme.background)
             .safeAreaInset(edge: .bottom, spacing: 0) { SpecialOfferBanner() }
-            .navigationTitle(String(localized: "Vault settings")).navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(String(localized: "Folder settings")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(String(localized: "Done")) { dismiss() } } }
             .purchaseOffer(isPresented: $showingPurchase)
             .task(id: revision) { await load() }
@@ -162,7 +162,7 @@ struct VaultSettingsView: View {
                     onVaultChanged(vault)
                 }
             }
-            .alert(String(localized: "Duress vault"), isPresented: $showDuressInfo) {
+            .alert(String(localized: "Duress folder"), isPresented: $showDuressInfo) {
                 Button(String(localized: "OK"), role: .cancel) {}
             } message: {
                 Text(DuressExplanation.summary + "\n\n" + DuressExplanation.limits)
@@ -206,12 +206,12 @@ private struct RenameVaultView: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField(String(localized: "Vault name"), text: $name)
+                TextField(String(localized: "Folder name"), text: $name)
                 if let error { Text(error).foregroundStyle(.red) }
             }
             .disabled(busy)
             .scrollContentBackground(.hidden).background(AlbumTheme.background)
-            .navigationTitle(String(localized: "Rename vault")).navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(String(localized: "Rename folder")).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel")) { dismiss() }.disabled(busy)
@@ -235,8 +235,8 @@ private struct RenameVaultView: View {
 }
 
 private enum DuressExplanation {
-    static let summary = String(localized: "Drawing this pattern removes access to your other vaults and stops cloud backup and sharing here. The selected dummy vault, or this vault, opens with a new recovery phrase. All owned shares are queued for revocation.")
-    static let limits = String(localized: "Other vaults lose their local patterns and recovery phrases. Their files remain, but restoring access needs a saved backup. Share revocation retries when iCloud is available. Existing personal backups and copies already exported by recipients remain.")
+    static let summary = String(localized: "Drawing this pattern removes access to your other folders and stops cloud backup and sharing here. The selected dummy folder, or this folder, opens with a new recovery phrase. All owned shares are queued for revocation.")
+    static let limits = String(localized: "Other folders lose their local patterns and recovery phrases. Their files remain, but restoring access needs a saved backup. Share revocation retries when iCloud is available. Existing personal backups and copies already exported by recipients remain.")
 }
 
 private struct DuressSetupView: View {
@@ -255,20 +255,20 @@ private struct DuressSetupView: View {
             } footer: { Text(DuressExplanation.limits) }
             Section {
                 if !enabled {
-                    Toggle(String(localized: "I understand that other vault access will be removed"), isOn: $understood)
+                    Toggle(String(localized: "I understand that other folder access will be removed"), isOn: $understood)
                 }
-                NavigationLink(enabled ? String(localized: "Turn off duress vault") : String(localized: "Use this vault for duress")) {
-                    PatternAuthorizationView(title: enabled ? String(localized: "Turn off duress vault") : String(localized: "Use as duress vault"), detail: enabled ? String(localized: "This stops future duress actions. It won’t restore access already removed or turn backups back on.") : String(localized: "Confirm this vault’s pattern to enable duress. The next time you use it to unlock PatternVault, the actions above will happen.")) { pattern in
+                NavigationLink(enabled ? String(localized: "Turn off duress folder") : String(localized: "Use this folder for duress")) {
+                    PatternAuthorizationView(title: enabled ? String(localized: "Turn off duress folder") : String(localized: "Use as duress folder"), detail: enabled ? String(localized: "This stops future duress actions. It won’t restore access already removed or turn backups back on.") : String(localized: "Confirm this folder’s pattern to enable duress. The next time you use it to unlock Private Folder, the actions above will happen.")) { pattern in
                         try await authenticator.setDuressVault(vaultID: vault.id, enabled: !enabled, currentPattern: pattern)
                         completion(); dismiss()
                     }
                 }.disabled(!enabled && !understood)
             } footer: {
-                Text(enabled ? String(localized: "If this vault survives, each unlock with its duress pattern repeats the action. If a different dummy is selected, only the dummy vault survives.") : String(localized: "Enabling this setting doesn’t activate it immediately. You can keep adding everyday photos here before locking the app."))
+                Text(enabled ? String(localized: "If this folder survives, each unlock with its duress pattern repeats the action. If a different dummy is selected, only the dummy folder survives.") : String(localized: "Enabling this setting doesn’t activate it immediately. You can keep adding everyday photos here before locking the app."))
             }
         }
         .scrollContentBackground(.hidden).background(AlbumTheme.background)
-        .navigationTitle(String(localized: "Duress vault")).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(String(localized: "Duress folder")).navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -283,15 +283,15 @@ private struct DeleteVaultView: View {
         Form {
             Section {
                 Label(String(localized: "This cannot be undone"), systemImage: "exclamationmark.triangle").foregroundStyle(.red)
-                Text(String(localized: "Delete “\(vault.name)” and all its files (\(store.snapshot.items.count)), its pattern, and its recovery phrase from this device. Other vaults and originals in Photos stay. Backups saved in Files must be deleted separately."))
+                Text(String(localized: "Delete “\(vault.name)” and all its files (\(store.snapshot.items.count)), its pattern, and its recovery phrase from this device. Other folders and originals in Photos stay. Backups saved in Files must be deleted separately."))
                 if !store.isReadOnly {
-                    Text(String(localized: "Deletes local files and credentials. For an owned vault, its configured cloud backup and shares are also removed when iCloud is available. Other vaults, Photos originals, and exported backup files remain."))
+                    Text(String(localized: "Deletes local files and credentials. For an owned folder, its configured cloud backup and shares are also removed when iCloud is available. Other folders, Photos originals, and exported backup files remain."))
                 }
                 TextField(String(localized: "Type \(vault.name) to confirm"), text: $confirmation).autocorrectionDisabled()
             }
             Section {
                 NavigationLink {
-                    PatternAuthorizationView(title: String(localized: "Delete this vault"), detail: String(localized: "Drawing this vault’s current pattern will permanently delete it.")) { pattern in
+                    PatternAuthorizationView(title: String(localized: "Delete this folder"), detail: String(localized: "Drawing this folder’s current pattern will permanently delete it.")) { pattern in
                         try await store.withExclusiveAccess {
                             try await authenticator.deleteVault(vaultID: vault.id, currentPattern: pattern, directory: store.repository.root.deletingLastPathComponent())
                             store.invalidateDeletedVault()
@@ -303,6 +303,6 @@ private struct DeleteVaultView: View {
             }
         }
         .scrollContentBackground(.hidden).background(AlbumTheme.background)
-        .navigationTitle(String(localized: "Delete this vault")).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(String(localized: "Delete this folder")).navigationBarTitleDisplayMode(.inline)
     }
 }

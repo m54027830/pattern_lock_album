@@ -89,7 +89,7 @@ struct ContentView: View {
             NavigationLink(value: LibraryLocation.library) {
                 Label(String(localized: "Library"), systemImage: "photo.on.rectangle")
             }
-            Section(String(localized: "Folders")) {
+            Section(String(localized: "Subfolders")) {
                 ForEach(store.snapshot.folders.sorted { $0.createdAt < $1.createdAt }) { folder in
                     NavigationLink(value: LibraryLocation.folder(folder.id)) {
                         Label(folder.name, systemImage: "folder")
@@ -97,7 +97,7 @@ struct ContentView: View {
                 }
                 if !store.isReadOnly {
                     Button { folderEditor = .init(folder: nil) } label: {
-                        Label(String(localized: "New folder"), systemImage: "folder.badge.plus")
+                        Label(String(localized: "New subfolder"), systemImage: "folder.badge.plus")
                     }
                     .disabled(store.isBusy || !store.isLoaded)
                 }
@@ -188,7 +188,7 @@ struct ContentView: View {
                     Task { if await store.delete(selected) { finishSelection() } }
                 }
             } message: { Text(String(localized: "This permanently deletes the selected items from this app. Originals in Photos are unaffected.")) }
-            .confirmationDialog(String(localized: "Delete folder?"), isPresented: Binding(get: { folderToDelete != nil }, set: { if !$0 { folderToDelete = nil } }), titleVisibility: .visible) {
+            .confirmationDialog(String(localized: "Delete subfolder?"), isPresented: Binding(get: { folderToDelete != nil }, set: { if !$0 { folderToDelete = nil } }), titleVisibility: .visible) {
                 if let folder = folderToDelete {
                     Button(String(localized: "Delete “\(folder.name)”"), role: .destructive) {
                         Task {
@@ -251,7 +251,7 @@ struct ContentView: View {
                     } label: {
                         Image(systemName: "sidebar.left").frame(width: 44, height: 44)
                     }
-                    .accessibilityLabel(String(localized: "Folders"))
+                    .accessibilityLabel(String(localized: "Subfolders"))
                 }
                 if currentFolderID != nil {
                     Button { withAnimation { currentFolderID = nil; finishSelection(); filter = .all } } label: {
@@ -266,14 +266,14 @@ struct ContentView: View {
                                 .font(.system(size: 18)).frame(width: 44, height: 44).vaultMetalSurface(in: Circle())
                         }
                         .disabled(store.isBusy)
-                        .accessibilityLabel(String(localized: "New vault")).accessibilityIdentifier("newVault")
+                        .accessibilityLabel(String(localized: "New folder")).accessibilityIdentifier("newVault")
                     }
                     if let lockVault {
                         Button(action: lockVault) {
                             Image(systemName: "lock")
                                 .font(.system(size: 18)).frame(width: 44, height: 44).vaultMetalSurface(in: Circle())
                         }
-                        .accessibilityLabel(String(localized: "Lock vault")).accessibilityIdentifier("lockVault")
+                        .accessibilityLabel(String(localized: "Lock folder")).accessibilityIdentifier("lockVault")
                     }
                 }
                 if vault != nil {
@@ -281,7 +281,7 @@ struct ContentView: View {
                         Image(systemName: "gearshape").font(.system(size: 18)).frame(width: 44, height: 44).vaultMetalSurface(in: Circle())
                     }
                     .disabled(store.isBusy)
-                    .accessibilityLabel(String(localized: "Vault settings")).accessibilityIdentifier("vaultSettings")
+                    .accessibilityLabel(String(localized: "Folder settings")).accessibilityIdentifier("vaultSettings")
                 }
             }
             if let currentFolder {
@@ -297,11 +297,11 @@ struct ContentView: View {
                     }
                     Spacer()
                     if !store.isReadOnly { Menu {
-                        Button(String(localized: "Edit folder"), systemImage: "pencil") { folderEditor = .init(folder: currentFolder) }
-                        Button(String(localized: "Delete folder"), systemImage: "trash", role: .destructive) { folderToDelete = currentFolder }
+                        Button(String(localized: "Edit subfolder"), systemImage: "pencil") { folderEditor = .init(folder: currentFolder) }
+                        Button(String(localized: "Delete subfolder"), systemImage: "trash", role: .destructive) { folderToDelete = currentFolder }
                     } label: { Image(systemName: "ellipsis").font(.title3).padding(12).vaultMetalSurface(in: Circle()) }
                     .disabled(store.isBusy)
-                    .accessibilityLabel(String(localized: "Folder options")) }
+                    .accessibilityLabel(String(localized: "Subfolder options")) }
                 }
             }
         }
@@ -416,11 +416,11 @@ struct ContentView: View {
     private var foldersSection: some View {
         VStack(alignment: .leading, spacing: 15) {
             HStack {
-                Text(String(localized: "Folders")).font(.headline).foregroundStyle(AlbumTheme.ink)
+                Text(String(localized: "Subfolders")).font(.headline).foregroundStyle(AlbumTheme.ink)
                 Text(String(localized: "\(store.snapshot.folders.count)")).font(.caption).foregroundStyle(AlbumTheme.secondary)
                 Spacer()
                 if !store.isReadOnly { Button { folderEditor = .init(folder: nil) } label: {
-                    Label(String(localized: "New folder"), systemImage: "plus").font(.system(size: 12, weight: .semibold))
+                    Label(String(localized: "New subfolder"), systemImage: "plus").font(.system(size: 12, weight: .semibold))
                 }
                 .disabled(store.isBusy || !store.isLoaded)
                 .accessibilityIdentifier("newFolder") }
@@ -432,7 +432,7 @@ struct ContentView: View {
                             .frame(width: 52, height: 52).background(AlbumTheme.accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 15))
                         VStack(alignment: .leading, spacing: 5) {
                             Text(String(localized: "A place for every memory")).font(.subheadline.weight(.medium)).foregroundStyle(AlbumTheme.ink)
-                            Text(String(localized: "Create a folder to keep things together.")).font(.caption).foregroundStyle(AlbumTheme.secondary)
+                            Text(String(localized: "Create a subfolder to keep things together.")).font(.caption).foregroundStyle(AlbumTheme.secondary)
                         }
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.right").font(.caption.weight(.semibold))
@@ -451,8 +451,8 @@ struct ContentView: View {
                             .buttonStyle(.plain)
                             .contextMenu {
                                 if !store.isReadOnly {
-                                Button(String(localized: "Edit folder"), systemImage: "pencil") { folderEditor = .init(folder: folder) }
-                                Button(String(localized: "Delete folder"), systemImage: "trash", role: .destructive) { folderToDelete = folder }
+                                Button(String(localized: "Edit subfolder"), systemImage: "pencil") { folderEditor = .init(folder: folder) }
+                                Button(String(localized: "Delete subfolder"), systemImage: "trash", role: .destructive) { folderToDelete = folder }
                                 }
                             }
                             .disabled(store.isBusy)
@@ -486,7 +486,7 @@ struct ContentView: View {
                     ContentUnavailableView(String(localized: "No matching items"), systemImage: "magnifyingglass",
                                            description: Text(String(localized: "Try a different name or filter.")))
                 } else if store.isReadOnly {
-                    ContentUnavailableView(String(localized: "This shared vault is empty"), systemImage: "photo.on.rectangle")
+                    ContentUnavailableView(String(localized: "This shared folder is empty"), systemImage: "photo.on.rectangle")
                 } else {
                     EmptyLibraryView(add: requestAdd).padding(.vertical, 8)
                 }
@@ -503,7 +503,7 @@ struct ContentView: View {
                             Button(String(localized: "Select"), systemImage: "checkmark.circle") { isSelecting = true; selected = [item.id] }
                             if store.allowsExport { Button(String(localized: "Export"), systemImage: "square.and.arrow.up") { Task { await store.export([item.id]) } } }
                             if !store.isReadOnly {
-                            Button(String(localized: "Move to folder"), systemImage: "folder") { selected = [item.id]; isSelecting = true; showingMove = true }
+                            Button(String(localized: "Move to subfolder"), systemImage: "folder") { selected = [item.id]; isSelecting = true; showingMove = true }
                             Button(String(localized: "Delete"), systemImage: "trash", role: .destructive) { selected = [item.id]; isSelecting = true; showingDelete = true }
                             }
                         }

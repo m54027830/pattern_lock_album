@@ -28,7 +28,7 @@ Publisher: {config['company_name']} (developer: {config['developer_name']})
 Country: {config['developer_country']}
 Support email: {config.get('support_email') or 'TBD'}
 App version: {config['app_version']}
-Reviewed: {config['updated']}
+Documentation updated: {config['updated']}
 
 STATUS
 {status}
@@ -79,9 +79,9 @@ This rebuilds docs/site/, checks every internal link and all seven app locales,
 and recreates the archive. Supplying the email removes draft notices on rebuild.
 
 PACKAGE
-Pattern-HTML-Pages-All-Languages.zip is the current package. The earlier
-Pattern-HTML-Pages-EN-JA.zip filename is refreshed as a compatibility copy of the
-same complete seven-language archive, so the earlier download link stays usable.
+Private-Folder-HTML-Pages-All-Languages.zip is the current package. The earlier
+Pattern-HTML-Pages-All-Languages.zip and Pattern-HTML-Pages-EN-JA.zip filenames
+also contain the current seven-language archive for existing download links.
 
 EDITORIAL REVIEW
 Confirm business/support practices and actual App Store license configuration.
@@ -90,7 +90,7 @@ Have the relevant legal and language wording reviewed for your markets. Details
 and source references are in docs/site-source/IMPLEMENTATION-NOTES.txt.
 '''
     (OUTPUT/'UPLOAD-NOTES.txt').write_text(notes,encoding='utf-8')
-    archive=OUTPUT/'Pattern-HTML-Pages-All-Languages.zip'
+    archive=OUTPUT/'Private-Folder-HTML-Pages-All-Languages.zip'
     with ZipFile(archive,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         for page in sorted((ROOT/'docs/site').rglob('*.html')):
             z.write(page,Path('site')/page.relative_to(ROOT/'docs/site'))
@@ -98,7 +98,10 @@ and source references are in docs/site-source/IMPLEMENTATION-NOTES.txt.
     with ZipFile(archive) as z:
         assert z.testzip() is None
         assert len(z.namelist())==36
-    shutil.copyfile(archive,OUTPUT/'Pattern-HTML-Pages-EN-JA.zip')
+        # The unpacked download is also kept in the repository.
+        z.extractall(OUTPUT / 'Pattern-HTML-Pages-All-Languages')
+    for alias in ('Pattern-HTML-Pages-All-Languages.zip', 'Pattern-HTML-Pages-EN-JA.zip'):
+        shutil.copyfile(archive, OUTPUT / alias)
     print(f'Packaged {archive} ({archive.stat().st_size:,} bytes)')
 
 if __name__=='__main__': main()

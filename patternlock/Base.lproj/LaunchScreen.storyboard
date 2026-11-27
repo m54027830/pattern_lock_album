@@ -16,14 +16,14 @@
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="pv-brand">
                                 <rect key="frame" x="138" y="386" width="117" height="104"/>
                                 <subviews>
-                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="PVMonogram" translatesAutoresizingMaskIntoConstraints="NO" id="pv-mark">
+                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="FolderIcon.png" translatesAutoresizingMaskIntoConstraints="NO" id="pv-mark">
                                         <rect key="frame" x="24.5" y="0.0" width="68" height="68"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="68" id="pv-width"/>
                                             <constraint firstAttribute="height" constant="68" id="pv-height"/>
                                         </constraints>
                                     </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="PatternVault" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="pv-name">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Private Folder" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="pv-name">
                                         <rect key="frame" x="0.0" y="80" width="117" height="24"/>
                                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
                                         <color key="textColor" red="0.090196" green="0.152941" blue="0.239216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -44,6 +44,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="PVMonogram" width="32" height="32"/>
+        <image name="FolderIcon.png" width="68" height="68"/>
     </resources>
 </document>

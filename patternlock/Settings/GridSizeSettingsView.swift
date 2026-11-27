@@ -105,25 +105,25 @@ struct GridSizeSettingsView: View {
                     if let configuration = change.configuration {
                         if change.step == .choose {
                             Image(systemName: "circle.grid.3x3").font(.system(size: 36, weight: .light)).foregroundStyle(AlbumTheme.accent)
-                            Text(String(localized: "One grid for every vault.")).font(.title2.weight(.semibold))
+                            Text(String(localized: "One grid for every folder.")).font(.title2.weight(.semibold))
                             Text(String(localized: "Current grid: \(configuration.gridSize) × \(configuration.gridSize)")).font(.subheadline).foregroundStyle(AlbumTheme.secondary)
                             GridSizePicker(selection: $change.gridSize)
-                            Text(String(localized: "Changing the grid requires a new pattern for each vault (\(configuration.vaults.count) total). You’ll confirm each current pattern, then draw its replacement twice. You’ll need \(DeviceBiometrics.name) too if any vault uses it."))
-                            Text(String(localized: "Your photos, folders, recovery phrases, and \(DeviceBiometrics.name) settings stay in place. Nothing changes until every pattern is ready and you save."))
+                            Text(String(localized: "Changing the grid requires a new pattern for each folder (\(configuration.vaults.count) total). You’ll confirm each current pattern, then draw its replacement twice. You’ll need \(DeviceBiometrics.name) too if any folder uses it."))
+                            Text(String(localized: "Your photos, subfolders, recovery phrases, and \(DeviceBiometrics.name) settings stay in place. Nothing changes until every pattern is ready and you save."))
                                 .font(.subheadline).foregroundStyle(AlbumTheme.secondary)
-                            Button(String(localized: "Reset all vault patterns"), action: change.begin).buttonStyle(.borderedProminent)
+                            Button(String(localized: "Reset all folder patterns"), action: change.begin).buttonStyle(.borderedProminent)
                                 .disabled(change.gridSize == configuration.gridSize).accessibilityIdentifier("beginGridChange")
                         } else if change.step == .review {
                             Image(systemName: "checkmark.shield").font(.system(size: 42, weight: .light)).foregroundStyle(AlbumTheme.accent)
                             Text(String(localized: "All patterns are ready.")).font(.title2.weight(.semibold))
-                            Text(String(localized: "Switch to \(change.gridSize) × \(change.gridSize) and replace the patterns for these vaults:"))
+                            Text(String(localized: "Switch to \(change.gridSize) × \(change.gridSize) and replace the patterns for these folders:"))
                             ForEach(configuration.vaults) { vault in Label(vault.name, systemImage: "checkmark.circle").frame(maxWidth: .infinity, alignment: .leading) }
                             Text(String(localized: "You’ll return to the lock screen. Use the new patterns from now on.")).font(.subheadline).foregroundStyle(AlbumTheme.secondary)
                             Button(String(localized: "Save grid and all patterns")) {
                                 operation = Task { if await change.save(faceID: faceID) { dismiss() } }
                             }.buttonStyle(.borderedProminent).accessibilityIdentifier("saveGridChange")
                         } else if let vault = change.vault {
-                            Text(String(localized: "Vault \(change.index + 1) of \(configuration.vaults.count)")).font(.caption).foregroundStyle(AlbumTheme.secondary)
+                            Text(String(localized: "Folder \(change.index + 1) of \(configuration.vaults.count)")).font(.caption).foregroundStyle(AlbumTheme.secondary)
                             Text(vault.name).font(.title2.weight(.semibold))
                             Text(instruction).font(.headline)
                             Text(String(localized: "\(change.drawingSize) × \(change.drawingSize) grid · at least 4 dots")).font(.subheadline).foregroundStyle(AlbumTheme.secondary)

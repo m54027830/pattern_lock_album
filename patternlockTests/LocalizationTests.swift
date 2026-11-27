@@ -11,10 +11,15 @@ final class LocalizationTests: XCTestCase {
     }
 
     func testCompiledTranslationsAndPermissionPromptsAreBundled() throws {
-        let expected = ["Vault settings", "보관함 설정", "保管庫の設定", "Réglages du coffre", "Tresoreinstellungen", "Impostazioni cassaforte", "保险库设置"]
+        let expected = ["Folder settings", "폴더 설정", "フォルダの設定", "Réglages du dossier", "Ordnereinstellungen", "Impostazioni della cartella", "文件夹设置"]
         for (language, title) in zip(languages, expected) {
             let bundle = try bundle(for: language)
-            XCTAssertEqual(String(localized: "Vault settings", bundle: bundle), title, language)
+            XCTAssertEqual(String(localized: "Folder settings", bundle: bundle), title, language)
+            let appName = language == "ja" ? "Private Folder　鍵付きフォルダ" : "Private Folder"
+            XCTAssertEqual(String(localized: "Private Folder", bundle: bundle), appName)
+            for key in ["CFBundleDisplayName", "CFBundleName"] {
+                XCTAssertEqual(bundle.localizedString(forKey: key, value: nil, table: "InfoPlist"), appName)
+            }
             for key in ["NSFaceIDUsageDescription", "NSPhotoLibraryUsageDescription", "NSPhotoLibraryAddUsageDescription", "NSCameraUsageDescription", "NSMicrophoneUsageDescription"] {
                 let prompt = bundle.localizedString(forKey: key, value: nil, table: "InfoPlist")
                 XCTAssertNotEqual(prompt, key, "\(language): \(key)")
@@ -47,6 +52,23 @@ final class LocalizationTests: XCTestCase {
         for (language, expected) in [("en", "Delete 1 item?"), ("fr", "Supprimer 1 élément ?"), ("de", "1 Objekt löschen?"), ("it", "Eliminare 1 elemento?")] {
             let count = 1
             XCTAssertEqual(String(localized: "Delete \(count) items?", bundle: try bundle(for: language), locale: Locale(identifier: language)), expected)
+        }
+    }
+
+    func testCreateActionsDistinguishFoldersFromSubfolders() throws {
+        let labels = [
+            ("en", "New folder", "New subfolder"),
+            ("ja", "新しいフォルダ", "新規サブフォルダ"),
+            ("ko", "새 폴더", "새 하위 폴더"),
+            ("de", "Neuer Ordner", "Neuer Unterordner"),
+            ("fr", "Nouveau dossier", "Nouveau sous-dossier"),
+            ("it", "Nuova cartella", "Nuova sottocartella"),
+            ("zh-Hans", "新建文件夹", "新建子文件夹")
+        ]
+        for (language, folder, subfolder) in labels {
+            let bundle = try bundle(for: language)
+            XCTAssertEqual(String(localized: "New folder", bundle: bundle), folder, language)
+            XCTAssertEqual(String(localized: "New subfolder", bundle: bundle), subfolder, language)
         }
     }
 

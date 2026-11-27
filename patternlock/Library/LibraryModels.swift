@@ -132,9 +132,9 @@ nonisolated enum LibraryError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .invalidName: String(localized: "Give your folder a name between 1 and 60 characters.")
-        case .duplicateFolder: String(localized: "A folder with that name already exists.")
-        case .missingFolder: String(localized: "That folder is no longer available.")
+        case .invalidName: String(localized: "Give your subfolder a name between 1 and 60 characters.")
+        case .duplicateFolder: String(localized: "A subfolder with that name already exists.")
+        case .missingFolder: String(localized: "That subfolder is no longer available.")
         case .unsupportedMedia: String(localized: "This file could not be read as a photo or video.")
         case .unreadableLibrary: String(localized: "The library could not be opened. Your saved files have been kept. Try reopening the app.")
         case .newerLibrary: String(localized: "This library was created by a newer version of the app. Update the app to open it.")

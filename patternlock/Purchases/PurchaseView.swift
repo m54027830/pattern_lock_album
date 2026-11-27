@@ -36,7 +36,7 @@ struct PurchaseView: View {
                 if isSpecial { SpecialOfferBackdrop() }
                 else { AlbumTheme.background.ignoresSafeArea() }
             }
-            .navigationTitle(isSpecial ? String(localized: "Pro Special Offer") : "PatternVault Pro")
+            .navigationTitle(isSpecial ? String(localized: "Pro Special Offer") : String(localized: "Private Folder Pro"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(isSpecial ? SpecialOfferStyle.plum : AlbumTheme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -82,7 +82,7 @@ struct PurchaseView: View {
             }
             Text(purchases.isUnlimited ? String(localized: "All yours.") : (isSpecial ? String(localized: "A special price.\nAll of Pro.") : String(localized: "More room.\nOne purchase.")))
                 .font(.system(size: 32, weight: .semibold, design: .rounded)).multilineTextAlignment(.center)
-            Text(purchases.isUnlimited ? String(localized: "PatternVault Pro is unlocked.") : String(localized: "Unlimited vaults, items, and sharing.\nPay once. No subscription."))
+            Text(purchases.isUnlimited ? String(localized: "Private Folder Pro is unlocked.") : String(localized: "Unlimited folders, items, and sharing.\nPay once. No subscription."))
                 .font(.subheadline).foregroundStyle(secondary).multilineTextAlignment(.center)
         }
     }
@@ -170,17 +170,17 @@ struct PurchaseView: View {
 
     private var benefitsCard: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(String(localized: "Included with PatternVault Pro"))
+            Text(String(localized: "Included with Private Folder Pro"))
                 .font(.headline)
-            benefit(String(localized: "Unlimited vaults"), icon: "rectangle.stack",
-                    detail: String(localized: "Free: 3 vaults."))
+            benefit(String(localized: "Unlimited folders"), icon: "rectangle.stack",
+                    detail: String(localized: "Free: 3 folders."))
             Divider().overlay(ink.opacity(0.12))
-            benefit(String(localized: "Unlimited items per vault"), icon: "photo.stack",
-                    detail: String(localized: "Free: 5 items per vault."))
+            benefit(String(localized: "Unlimited items per folder"), icon: "photo.stack",
+                    detail: String(localized: "Free: 5 items per folder."))
             Divider().overlay(ink.opacity(0.12))
-            benefit(String(localized: "Create and share vaults"), icon: "person.2",
+            benefit(String(localized: "Create and share folders"), icon: "person.2",
                     detail: String(localized: "Share over iCloud with a private phrase. Set expiration dates, open limits, and export permissions."))
-            Text(String(localized: "Opening a shared vault is free."))
+            Text(String(localized: "Opening a shared folder is free."))
                 .font(.caption).foregroundStyle(secondary)
         }.padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)

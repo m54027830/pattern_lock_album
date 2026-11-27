@@ -52,10 +52,11 @@ struct PatternMark: View {
     var size: CGFloat = 25
 
     var body: some View {
-        Image(decorative: "PVMonogram")
+        Image(decorative: AppIcon.classic.previewAsset)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.22))
     }
 }
 
@@ -162,7 +163,7 @@ struct EmptyLibraryView: View {
             .frame(height: 105).padding(.bottom, 2).accessibilityHidden(true)
             Text(String(localized: "Nothing here yet"))
                 .font(.system(size: 21, weight: .medium, design: .rounded)).foregroundStyle(AlbumTheme.ink)
-            Text(String(localized: "Keep photos, videos, memos, and documents in your vault."))
+            Text(String(localized: "Keep photos, videos, memos, and documents in your folder."))
                 .font(.subheadline).lineSpacing(4).multilineTextAlignment(.center).foregroundStyle(AlbumTheme.secondary)
             VaultAddMenu(prominent: false, action: add).padding(.top, 3)
         }.frame(maxWidth: .infinity)
@@ -186,7 +187,7 @@ struct FolderEditor: View {
                     .vaultMetalSurface(in: RoundedRectangle(cornerRadius: 25), tint: AlbumTheme.folderColor(colorIndex))
                     .frame(maxWidth: .infinity).padding(.top, 15)
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(String(localized: "Folder name")).font(.subheadline.weight(.semibold))
+                    Text(String(localized: "Subfolder name")).font(.subheadline.weight(.semibold))
                     TextField(String(localized: "e.g. Weekend escapes"), text: $name).focused($focused)
                         .padding(16).vaultMetalSurface(in: RoundedRectangle(cornerRadius: 14))
                         .submitLabel(.done).onSubmit { save() }
@@ -208,14 +209,14 @@ struct FolderEditor: View {
                 }
                 if let error { Text(error).font(.caption).foregroundStyle(.red) }
                 Button(action: save) {
-                    Text(folder == nil ? String(localized: "Create folder") : String(localized: "Save changes")).font(.headline).foregroundStyle(.white)
+                    Text(folder == nil ? String(localized: "Create subfolder") : String(localized: "Save changes")).font(.headline).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(17).vaultPrimarySurface(in: Capsule())
                 }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || store.isBusy)
                     .accessibilityIdentifier("saveFolder")
                 Spacer(minLength: 0)
             }
             .padding(25).background(AlbumTheme.background)
-            .navigationTitle(folder == nil ? String(localized: "New folder") : String(localized: "Edit folder"))
+            .navigationTitle(folder == nil ? String(localized: "New subfolder") : String(localized: "Edit subfolder"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Cancel")) { dismiss() } } }
             .onAppear { name = folder?.name ?? ""; colorIndex = folder?.colorIndex ?? 0 }
@@ -244,18 +245,18 @@ struct MoveMediaSheet: View {
         NavigationStack {
             List {
                 Section {
-                    Button { move(to: nil) } label: { Label(String(localized: "No folder"), systemImage: "square.grid.2x2") }
+                    Button { move(to: nil) } label: { Label(String(localized: "No subfolder"), systemImage: "square.grid.2x2") }
                     ForEach(store.snapshot.folders) { folder in
                         Button { move(to: folder.id) } label: {
                             Label { Text(folder.name) } icon: { Image(systemName: "folder.fill").foregroundStyle(AlbumTheme.folderColor(folder.colorIndex)) }
                         }
                     }
                 } header: { Text(String(localized: "Move \(selected.count) items to")) }
-                Section { Button { creatingFolder = true } label: { Label(String(localized: "New folder"), systemImage: "folder.badge.plus") } }
+                Section { Button { creatingFolder = true } label: { Label(String(localized: "New subfolder"), systemImage: "folder.badge.plus") } }
             }
             .disabled(store.isBusy)
             .scrollContentBackground(.hidden).background(AlbumTheme.background)
-            .navigationTitle(String(localized: "Move to folder")).navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(String(localized: "Move to subfolder")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Cancel")) { dismiss() } } }
             .protectedSheet(isPresented: $creatingFolder) { FolderEditor(folder: nil, store: store) }
             .alert(String(localized: "Couldn’t move items"), isPresented: Binding(get: { store.errorMessage != nil && !creatingFolder }, set: { if !$0 { store.errorMessage = nil } })) {

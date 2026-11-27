@@ -47,7 +47,7 @@ nonisolated enum OnboardingStep: Int, CaseIterable { case welcome, vaultChoice, 
         revision += 1; error = nil
         guard PatternRules.isValid(nodes, gridSize: gridSize) else { error = String(localized: "Connect at least 4 different dots."); return }
         let name = vaultName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty, name.count <= 40 else { error = String(localized: "Give your first vault a name between 1 and 40 characters."); return }
+        guard !name.isEmpty, name.count <= 40 else { error = String(localized: "Give your first folder a name between 1 and 40 characters."); return }
         if step == .pattern { pattern = nodes; step = .confirm; return }
         guard nodes == pattern else { error = String(localized: "Those patterns didn’t match. Try again."); return }
         do {
@@ -105,7 +105,7 @@ nonisolated enum OnboardingStep: Int, CaseIterable { case welcome, vaultChoice, 
             return false
         }
         guard savedPhrase else {
-            error = String(localized: "Confirm that you saved your phrase outside PatternVault before continuing.")
+            error = String(localized: "Confirm that you saved your phrase outside Private Folder before continuing.")
             return false
         }
         return true

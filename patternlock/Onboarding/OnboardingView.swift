@@ -32,7 +32,7 @@ struct OnboardingView: View {
     }
     private var title: String {
         switch setup.step {
-        case .welcome: [String(localized: "A little space,\njust for you."), String(localized: "A different pattern.\nA different vault."), String(localized: "On your device.\nIn your hands.")][setup.welcomePage]
+        case .welcome: [String(localized: "A little space,\njust for you."), String(localized: "A different pattern.\nA different folder."), String(localized: "On your device.\nIn your hands.")][setup.welcomePage]
         case .vaultChoice: String(localized: "Create or restore.")
         case .grid: String(localized: "Find your pattern.")
         case .pattern: String(localized: "Make it yours.")
@@ -43,12 +43,12 @@ struct OnboardingView: View {
     }
     private var subtitle: String {
         switch setup.step {
-        case .welcome: [String(localized: "Welcome to PatternVault. A calm home for the photos and videos you want to keep close."), String(localized: "Each pattern opens its own vault, with separate photos, videos, and folders."), String(localized: "Deleting PatternVault removes your local vaults. Enable encrypted iCloud backup in settings to restore after reinstalling.")][setup.welcomePage]
+        case .welcome: [String(localized: "Welcome to Private Folder. A calm home for the photos and videos you want to keep close."), String(localized: "Each pattern opens its own folder, with separate photos, videos, and subfolders."), String(localized: "Deleting Private Folder removes your local folders. Enable encrypted iCloud backup in settings to restore after reinstalling.")][setup.welcomePage]
         case .vaultChoice: String(localized: "Choose how you’d like to start.")
-        case .grid: String(localized: "Choose the grid you’ll use for every vault. More dots give you more room to draw.")
-        case .pattern: String(localized: "Name your first vault, then connect at least 4 different dots.")
+        case .grid: String(localized: "Choose the grid you’ll use for every folder. More dots give you more room to draw.")
+        case .pattern: String(localized: "Name your first folder, then connect at least 4 different dots.")
         case .confirm: String(localized: "Draw the same pattern again to confirm it.")
-        case .recovery: String(localized: "Save a recovery phrase outside PatternVault. It can reset this vault’s pattern if you forget it.")
+        case .recovery: String(localized: "Save a recovery phrase outside Private Folder. It can reset this folder’s pattern if you forget it.")
         case .verifyRecovery: String(localized: "Paste the whole recovery phrase")
         }
     }
@@ -72,7 +72,7 @@ struct OnboardingView: View {
                     }.multilineTextAlignment(.center).frame(maxWidth: 440)
                     stepContent(width: min(320, geometry.size.width - 64), compact: geometry.size.height < 650)
                     if setup.step != .verifyRecovery { validationMessage }
-                    if setup.busy { ProgressView(String(localized: "Preparing your vault…")) }
+                    if setup.busy { ProgressView(String(localized: "Preparing your folder…")) }
                 }
                 .padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 28)
                 .frame(maxWidth: 560).frame(maxWidth: .infinity)
@@ -111,7 +111,7 @@ struct OnboardingView: View {
                     .opacity(setup.step == .welcome && setup.welcomePage == 0 ? 0 : 1)
                     .disabled(setup.step == .welcome && setup.welcomePage == 0).accessibilityLabel(String(localized: "Back"))
                 Spacer()
-                HStack(spacing: 8) { PatternMark(); Text("PatternVault").font(.system(size: 11, weight: .semibold, design: .monospaced)).tracking(3) }
+                HStack(spacing: 8) { PatternMark(); Text("Private Folder").font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8) }
                 Spacer()
                 if setup.step == .welcome {
                     Button(String(localized: "Skip"), action: setup.showVaultChoices).font(.caption)
@@ -134,24 +134,24 @@ struct OnboardingView: View {
                         .frame(width: index == setup.welcomePage ? 24 : 6, height: 6)
                 }
             }.padding(.top, 12).accessibilityLabel(String(localized: "Welcome page \(setup.welcomePage + 1) of 3"))
-            Label([String(localized: "No account needed"), String(localized: "One pattern for each vault"), String(localized: "Your recovery phrase stays yours")][setup.welcomePage], systemImage: "checkmark.circle")
+            Label([String(localized: "No account needed"), String(localized: "One pattern for each folder"), String(localized: "Your recovery phrase stays yours")][setup.welcomePage], systemImage: "checkmark.circle")
                 .font(.caption).foregroundStyle(AlbumTheme.secondary)
             if setup.welcomePage == 2 {
-                Text(String(localized: "Start free: 3 albums · 5 photos/videos each.\nRemove both limits with one purchase in settings."))
+                Text(String(localized: "Start free: 3 folders · 5 photos/videos each.\nRemove both limits with one purchase in settings."))
                     .font(.caption).foregroundStyle(AlbumTheme.secondary).multilineTextAlignment(.center)
             }
         case .vaultChoice:
             VStack(spacing: 14) {
-                vaultChoice(String(localized: "Create a new vault"),
+                vaultChoice(String(localized: "Create a new folder"),
                             detail: String(localized: "Choose a pattern and get a new recovery phrase."),
                             icon: "plus", action: setup.startSetup)
                     .accessibilityIdentifier("onboardingCreateVault")
                 if onRestored != nil {
-                    vaultChoice(String(localized: "Restore an existing vault"),
+                    vaultChoice(String(localized: "Restore an existing folder"),
                                 detail: String(localized: "Use an iCloud backup and its recovery phrase."),
                                 icon: "icloud.and.arrow.down") { showingRestore = true }
                         .accessibilityIdentifier("onboardingRestoreVault")
-                    vaultChoice(String(localized: "Join shared vault"), detail: String(localized: "Enter a sharing phrase from someone you trust."), icon: "person.badge.plus") { showingJoin = true }
+                    vaultChoice(String(localized: "Join shared folder"), detail: String(localized: "Enter a sharing phrase from someone you trust."), icon: "person.badge.plus") { showingJoin = true }
                         .accessibilityIdentifier("onboardingJoinSharedVault")
                 }
             }
@@ -161,11 +161,11 @@ struct OnboardingView: View {
                     .vaultMetalSurface(in: RoundedRectangle(cornerRadius: 32))
             }
             GridSizePicker(selection: $setup.gridSize)
-            Text(String(localized: "You can change this in settings. Changing the grid means creating new patterns for all your vaults."))
+            Text(String(localized: "You can change this in settings. Changing the grid means creating new patterns for all your folders."))
                 .font(.caption).foregroundStyle(AlbumTheme.secondary).multilineTextAlignment(.center)
         case .pattern, .confirm:
             if setup.step == .pattern {
-                TextField(String(localized: "First vault name"), text: $setup.vaultName)
+                TextField(String(localized: "First folder name"), text: $setup.vaultName)
                     .textInputAutocapitalization(.words).submitLabel(.done)
                     .padding(16).vaultMetalSurface(in: RoundedRectangle(cornerRadius: 16))
                     .accessibilityIdentifier("firstVaultName")
@@ -219,7 +219,7 @@ struct OnboardingView: View {
                 .accessibilityIdentifier("onboardingPhraseConfirmation")
                 .clipboardPasteButton(text: $setup.confirmation, belowField: true)
             validationMessage
-            Toggle(String(localized: "I saved my phrase outside PatternVault"), isOn: $setup.savedPhrase).font(.subheadline)
+            Toggle(String(localized: "I saved my phrase outside Private Folder"), isOn: $setup.savedPhrase).font(.subheadline)
             Text(String(localized: "The phrase won’t be shown again after setup. Keep it to reset a forgotten pattern or open an iCloud backup. A phrase alone cannot restore photos after deleting the app."))
                 .font(.caption).foregroundStyle(AlbumTheme.secondary).multilineTextAlignment(.center)
         }

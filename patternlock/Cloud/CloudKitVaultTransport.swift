@@ -75,7 +75,7 @@ actor CloudKitVaultTransport: VaultCloudTransport {
         let participant = CKShare.Participant.oneTimeURLParticipant()
         participant.permission = .readOnly
         share.addParticipant(participant)
-        share[CKShare.SystemFieldKey.title] = "Shared vault" as CKRecordValue
+        share[CKShare.SystemFieldKey.title] = String(localized: "Shared folder") as CKRecordValue
         return (share, participant.participantID)
     }
 

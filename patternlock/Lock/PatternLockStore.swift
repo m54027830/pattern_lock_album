@@ -198,7 +198,7 @@ nonisolated enum PatternLockStage: Equatable {
                 faceIDChallenge = challenge
                 stage = .faceID
                 inputRevision += 1
-                let result = await faceID.authenticate(reason: String(localized: "Unlock your vault after entering its pattern."))
+                let result = await faceID.authenticate(reason: String(localized: "Unlock your folder after entering its pattern."))
                 guard operation == generation else { return }
                 guard result != .interrupted else {
                     await authenticator.cancelFaceID(challenge)
@@ -234,7 +234,7 @@ nonisolated enum PatternLockStage: Equatable {
             guard operation == generation else { return }
             resetSession()
             stage = .locked
-            message = String(localized: "Couldn’t open the vault. Enter your pattern to try again.")
+            message = String(localized: "Couldn’t open the folder. Enter your pattern to try again.")
             inputRevision += 1
         } catch {
             guard operation == generation, isActive || stage == .faceID else { return }

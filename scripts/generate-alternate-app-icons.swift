@@ -1,11 +1,11 @@
 #!/usr/bin/env swift
-import AppKit
+import CoreGraphics
 import Foundation
 import ImageIO
 
 // Original utility illustrations and abstract geometry for alternate app icons.
 // App icons and full-resolution picker previews use the same drawing.
-let names = ["Classic", "Square", "Triangles", "Checker", "Stripes", "Rings", "Diamonds", "Waves", "Hexagons", "Mosaic",
+let names = ["Square", "Triangles", "Checker", "Stripes", "Rings", "Diamonds", "Waves", "Hexagons", "Mosaic",
              "Calculator", "Printer", "WiFi", "Chatbot", "Notes", "Weather", "Clock", "Compass"]
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 func color(_ hex: UInt32, alpha: CGFloat = 1) -> CGColor {
@@ -42,14 +42,6 @@ func render(_ name: String, pixels: Int) -> CGImage {
         }
     }
     switch name {
-    case "Classic":
-        background(0xF4F7FA, 0xB3C3D4)
-        let monogram = NSImage(contentsOf: assets.appending(path: "PVMonogram.imageset/PVMonogram.svg"))!
-        NSGraphicsContext.saveGraphicsState()
-        NSGraphicsContext.current = NSGraphicsContext(cgContext: c, flipped: true)
-        monogram.draw(in: CGRect(x: 144, y: 133, width: 736, height: 736),
-                      from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
-        NSGraphicsContext.restoreGraphicsState()
     case "ProPurchase", "SpecialPurchase":
         let isSpecial = name == "SpecialPurchase"
         let palette: [UInt32] = [0x344C69, 0x223953, 0x14273E]
@@ -285,10 +277,35 @@ if CommandLine.arguments.contains("--purchase-icons") {
     }
     exit(0)
 }
-let requestedNames = CommandLine.arguments.contains("--primary-only") ? ["Classic"] : names
-for name in requestedNames {
+// The approved 1024px AppIcon is also the artwork for the picker, launch screen, and website.
+let primaryURL = assets.appending(path: "AppIcon.appiconset/AppIcon.png")
+let primaryData = try Data(contentsOf: primaryURL)
+guard let source = CGImageSourceCreateWithData(primaryData as CFData, nil),
+      let primary = CGImageSourceCreateImageAtIndex(source, 0, nil),
+      primary.width == 1024, primary.height == 1024 else { throw CocoaError(.fileReadCorruptFile) }
+try primaryData.write(to: assets.appending(path: "IconPreviewClassic.imageset/Preview.png"), options: .atomic)
+// Loose PNGs are readable by the system launch-screen renderer as well as SwiftUI.
+let brand = root.appending(path: "patternlock/Branding")
+try FileManager.default.createDirectory(at: brand, withIntermediateDirectories: true)
+for scale in 1...3 {
+    let size = 68 * scale
+    let context = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8,
+                            bytesPerRow: size * 4, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    let bounds = CGRect(x: 0, y: 0, width: size, height: size)
+    let radius = CGFloat(size) * 0.22
+    context.addPath(CGPath(roundedRect: bounds, cornerWidth: radius, cornerHeight: radius, transform: nil))
+    context.clip()
+    context.interpolationQuality = .high
+    context.draw(primary, in: bounds)
+    let filename = scale == 1 ? "FolderIcon.png" : "FolderIcon@\(scale)x.png"
+    try write(context.makeImage()!, to: brand.appending(path: filename))
+}
+print("Classic")
+if CommandLine.arguments.contains("--primary-only") { exit(0) }
+
+for name in names {
     do {
-        let assetName = name == "Classic" ? "AppIcon" : "AppIcon" + name
+        let assetName = "AppIcon" + name
         let directory = assets.appending(path: assetName + ".appiconset")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try write(render(name, pixels: 1024), to: directory.appending(path: "AppIcon.png"))
