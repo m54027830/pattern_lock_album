@@ -1,6 +1,6 @@
 Private Folder static documentation verification
 
-On 27 November 2026, all 35 pages displayed the localized app name and the
+On 28 November 2026, all 35 pages displayed the localized app name and the
 metallic folder artwork at viewport widths of 320, 375, 821, 1024, and 1347 px.
 
 Current package: Private-Folder-HTML-Pages-All-Languages.zip
@@ -9,8 +9,11 @@ Publisher: Green Monster (developer: Studio M.). Country: Japan.
 Public support email remains TBD at the user's request; no fake mailbox is linked.
 
 PASS: 35 HTML files: Privacy Policy, Terms, Manual, FAQ and home in all 7 languages.
+PASS: The icon FAQ links to the illustrated shortcut guide in all seven languages.
+      All 12 cropped screenshots and their tap targets fit at 320, 390, 768 and
+      1280 px. Screenshot PNGs contain no EXIF, timestamp or text chunks.
 PASS: HTML nesting, unique IDs, one H1, language attributes and ARIA references.
-PASS: 1,547 local links/anchors resolve and use portable relative paths.
+PASS: 1,554 local links/anchors resolve and use portable relative paths.
 PASS: All 245 language-menu links keep the document and point to the correct locale.
 PASS: Every page declares 7 hreflang alternates and English x-default.
 PASS: All language versions have matching section IDs and 31 FAQ questions.

@@ -11,11 +11,13 @@ import content_en
 import content_ja
 import importlib
 from add_locales import EXTRA
+from shortcut_guide import guide_link, render_guide
 
 SOURCE = Path(__file__).resolve().parent
 DEST = SOURCE.parent / 'site'
 CONFIG = json.loads((SOURCE / 'publisher.json').read_text())
 CSS = (SOURCE / 'style.css').read_text()
+GUIDE_CSS = (SOURCE / 'shortcut-guide.css').read_text()
 JS = (SOURCE / 'faq.js').read_text()
 ORDER = ['privacy-policy', 'terms-of-use', 'manual', 'faq']
 REQUIRED = ['developer_name', 'support_email', 'developer_country']
@@ -75,11 +77,15 @@ def render_copy(value, lang):
         else:
             replacement = f'<span class="placeholder">[{l["tbd"] if token == "contact" else l[token]}]</span>'
         value = value.replace('{{' + token + '}}', replacement)
+    if '{{shortcut_guide}}' in value:
+        value = value.replace('{{shortcut_guide}}', render_guide(lang))
+    if '{{shortcut_link}}' in value:
+        value = value.replace('{{shortcut_link}}', guide_link(lang))
     if '{{' in value: raise ValueError(f'Unknown content token: {value[:120]}')
     return value
 
-def date_label(lang):
-    d = date.fromisoformat(CONFIG['updated'])
+def date_label(lang, updated):
+    d = date.fromisoformat(updated)
     if lang in ('ja', 'zh-Hans'): return f'{d.year}年{d.month}月{d.day}日'
     if lang == 'ko': return f'{d.year}년 {d.month}월 {d.day}일'
     months = {
@@ -101,6 +107,7 @@ def nav(lang, pages, slug):
     return ''.join(f'<a href="{key}.html"' + (' aria-current="page"' if slug == key else '') + f'>{esc(label)}</a>' for key,label in zip(ORDER,LABELS[lang]['nav_labels']))
 
 def chrome(lang, pages, slug, title, description, lead, main, toc='', home=False):
+    updated = CONFIG.get('document_updates', {}).get(slug, CONFIG['updated'])
     l = LABELS[lang]
     app_name = esc(CONFIG['localized_app_names'].get(lang, CONFIG['app_name']))
     filename = 'index.html' if home else slug + '.html'
@@ -120,7 +127,7 @@ def chrome(lang, pages, slug, title, description, lead, main, toc='', home=False
 <link rel="icon" type="image/png" href="{FAVICON}">
 <title>{esc(title)} — {app_name}</title>
 {alternates}
-<style>\n{CSS}\n</style>
+<style>\n{CSS}{GUIDE_CSS if slug == 'manual' else ''}\n</style>
 </head>
 <body>
 <a class="skip" href="#main">{l['skip']}</a>
@@ -133,7 +140,7 @@ def chrome(lang, pages, slug, title, description, lead, main, toc='', home=False
 <div class="hero{' home-hero' if home else ''}"><div class="eyebrow">{l['home']}</div>
 <h1 id="page-title">{esc(title).replace(chr(10),'<br>')}</h1>
 <p class="lead">{esc(lead)}</p>
-<div class="meta"><span>{l['updated']} <time datetime="{esc(CONFIG['updated'])}">{date_label(lang)}</time></span><span>{l['version']} {esc(CONFIG['app_version'])}</span></div></div>
+<div class="meta"><span>{l['updated']} <time datetime="{esc(updated)}">{date_label(lang, updated)}</time></span><span>{l['version']} {esc(CONFIG['app_version'])}</span></div></div>
 {draft}
 {body}
 </main>

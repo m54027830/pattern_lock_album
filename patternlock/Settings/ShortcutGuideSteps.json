@@ -1,0 +1,164 @@
+[
+  {
+    "height" : 345,
+    "id" : "library",
+    "rings" : [
+      {
+        "height" : 138,
+        "width" : 537,
+        "x" : 55,
+        "y" : 178
+      }
+    ],
+    "width" : 920
+  },
+  {
+    "height" : 350,
+    "id" : "new-shortcut",
+    "rings" : [
+      {
+        "height" : 188,
+        "width" : 192,
+        "x" : 1096,
+        "y" : 9
+      }
+    ],
+    "width" : 1320
+  },
+  {
+    "height" : 765,
+    "id" : "open-action",
+    "rings" : [
+      {
+        "height" : 180,
+        "width" : 472,
+        "x" : 40,
+        "y" : 568
+      }
+    ],
+    "width" : 1240
+  },
+  {
+    "height" : 220,
+    "id" : "app-field",
+    "rings" : [
+      {
+        "height" : 149,
+        "width" : 189,
+        "x" : 334,
+        "y" : 25
+      }
+    ],
+    "width" : 1240
+  },
+  {
+    "height" : 134,
+    "id" : "select-app",
+    "rings" : [
+      {
+        "height" : 119,
+        "width" : 563,
+        "x" : 14,
+        "y" : 7
+      }
+    ],
+    "width" : 1000
+  },
+  {
+    "height" : 382,
+    "id" : "share",
+    "rings" : [
+      {
+        "height" : 175,
+        "width" : 172,
+        "x" : 753,
+        "y" : 180
+      }
+    ],
+    "width" : 1210
+  },
+  {
+    "height" : 463,
+    "id" : "home-action",
+    "rings" : [
+      {
+        "height" : 444,
+        "width" : 314,
+        "x" : 312,
+        "y" : 9
+      }
+    ],
+    "width" : 1212
+  },
+  {
+    "height" : 695,
+    "id" : "choose-file",
+    "rings" : [
+      {
+        "height" : 149,
+        "width" : 518,
+        "x" : 48,
+        "y" : 22
+      },
+      {
+        "height" : 151,
+        "width" : 445,
+        "x" : 13,
+        "y" : 525
+      }
+    ],
+    "width" : 1230
+  },
+  {
+    "height" : 445,
+    "id" : "saved-image",
+    "rings" : [
+      {
+        "height" : 322,
+        "width" : 386,
+        "x" : 22,
+        "y" : 51
+      }
+    ],
+    "width" : 1150
+  },
+  {
+    "height" : 456,
+    "id" : "home-name",
+    "rings" : [
+      {
+        "height" : 162,
+        "width" : 410,
+        "x" : 310,
+        "y" : 260
+      }
+    ],
+    "width" : 1030
+  },
+  {
+    "height" : 200,
+    "id" : "add",
+    "rings" : [
+      {
+        "height" : 185,
+        "width" : 244,
+        "x" : 975,
+        "y" : 5
+      }
+    ],
+    "width" : 1230
+  },
+  {
+    "height" : 369,
+    "id" : "launch",
+    "rings" : [
+      {
+        "height" : 271,
+        "width" : 322,
+        "x" : 516,
+        "y" : 87
+      }
+    ],
+    "width" : 1060
+  }
+]

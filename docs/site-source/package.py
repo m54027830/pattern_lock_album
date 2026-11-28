@@ -28,7 +28,7 @@ Publisher: {config['company_name']} (developer: {config['developer_name']})
 Country: {config['developer_country']}
 Support email: {config.get('support_email') or 'TBD'}
 App version: {config['app_version']}
-Documentation updated: {config['updated']}
+Documentation updated: {max([config['updated'], *config.get('document_updates', {}).values()])}
 
 STATUS
 {status}
@@ -71,7 +71,8 @@ above. No domain or public URL is configured or invented in these files.
 EDIT AND REBUILD
 Source files live in docs/site-source/. Do not upload them as website content.
 Edit publisher.json for contact details, content_*.py for document text, and
-locales.json / add_locales.py for shared interface text. Then run:
+locales.json / add_locales.py for shared interface text. The named-shortcut guide
+uses the same translations and cropped screenshots as the app. Then run:
   python3 docs/site-source/package.py
 For publication, require a real support address:
   python3 docs/site-source/package.py --require-publisher

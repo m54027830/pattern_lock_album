@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import content_en
 from build import FAVICON, HEADER_ICON, LANGUAGES, LABELS, pages_for, SOURCE
+from shortcut_guide import ASSETS, IMAGES, STEPS
 import json
 
 ROOT = Path(__file__).resolve().parent.parent / 'site'
@@ -23,6 +24,7 @@ class Page(HTMLParser):
         self.lang=None
         self.language_links=[]
         self.alternates=[]
+        self.guide_images=[]
         self.feed(path.read_text())
         assert not self.stack, (path,self.stack)
         assert self.h1 == 1, (path,'exactly one h1')
@@ -30,6 +32,9 @@ class Page(HTMLParser):
         assert self.lang == (path.parent.name if path.parent != ROOT else 'en'), (path,'lang')
         assert [a['hreflang'] for a in self.language_links] == LANGUAGES, (path,'language picker coverage')
         assert [a['hreflang'] for a in self.alternates] == LANGUAGES + ['x-default'], (path,'alternate coverage')
+        assert self.guide_images == ([s['id'] for s in STEPS] if path.name == 'manual.html' else []), (path,'shortcut guide coverage')
+        if path.name == 'faq.html':
+            assert 'manual.html#named-shortcut' in self.links, (path,'shortcut guide link')
         for ref in self.refs: assert ref in self.ids, (path,'unresolved ARIA reference',ref)
 
     def handle_starttag(self,tag,attrs):
@@ -47,7 +52,13 @@ class Page(HTMLParser):
         for key in ('aria-labelledby','aria-describedby'):
             self.refs.extend(attrs.get(key,'').split())
         if 'src' in attrs:
-            assert tag == 'img' and attrs.get('class') == 'brand-mark' and attrs['src'] == HEADER_ICON, (self.path, 'unexpected image source')
+            assert tag == 'img', (self.path, 'unexpected image source')
+            if attrs.get('class') == 'shortcut-control':
+                step = attrs.get('data-step')
+                assert step in IMAGES and attrs['src'] == IMAGES[step], (self.path, 'unexpected guide screenshot', step)
+                self.guide_images.append(step)
+            else:
+                assert attrs.get('class') == 'brand-mark' and attrs['src'] == HEADER_ICON, (self.path, 'unexpected image source')
         if tag == 'form': assert 'action' not in attrs, (self.path,'unexpected submission')
 
     def handle_startendtag(self,tag,attrs):
@@ -59,6 +70,16 @@ class Page(HTMLParser):
         self.stack.pop()
 
 def main():
+    for step in STEPS:
+        png = (ASSETS / (step['id'] + '.imageset') / 'Control.png').read_bytes()
+        assert png[:8] == b'\x89PNG\r\n\x1a\n'
+        offset = 8
+        while offset < len(png):
+            size = int.from_bytes(png[offset:offset + 4], 'big')
+            kind = png[offset + 4:offset + 8]
+            assert kind not in (b'tEXt', b'iTXt', b'zTXt', b'eXIf', b'tIME'), (step['id'], 'screenshot metadata', kind)
+            offset += size + 12
+        assert offset == len(png), (step['id'], 'invalid PNG')
     pages={path.resolve():Page(path) for path in ROOT.rglob('*.html')}
     assert len(pages)==len(LANGUAGES)*5
     catalog=json.loads((SOURCE.parent.parent/'patternlock/Localizable.xcstrings').read_text())

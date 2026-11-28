@@ -115,36 +115,6 @@ struct AppIconSettingsView: View {
     }
 }
 
-private struct AppIconShortcutGuide: View {
-    let icon: AppIcon
-
-    var body: some View {
-        Form {
-            Section {
-                VStack(spacing: 12) {
-                    AppIconPreview(icon: icon, size: 88)
-                    Text(icon.shortcutName).font(.headline)
-                }
-                .frame(maxWidth: .infinity).padding(.vertical, 12)
-                ShareLink(item: Image(icon.previewAsset), preview: SharePreview(icon.shortcutName, image: Image(icon.previewAsset))) {
-                    Label(String(localized: "Export icon"), systemImage: "square.and.arrow.up")
-                }
-            } footer: {
-                Text(String(localized: "Save the icon to Files using the share sheet."))
-            }
-            Section {
-                Text(String(localized: "Open Shortcuts, create a shortcut, and add Open App. Choose Private Folder."))
-                Text(String(localized: "Choose Add to Home Screen, enter your name, then tap the icon and choose the exported image from Files."))
-            } footer: {
-                Text(String(localized: "This adds a separate shortcut. The installed app stays named Private Folder. You can remove its original icon from the Home Screen without deleting the app."))
-            }
-        }
-        .scrollContentBackground(.hidden).background(AlbumTheme.background)
-        .navigationTitle(String(localized: "Home Screen name"))
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 struct AppIconPreview: View {
     let icon: AppIcon
     let size: CGFloat

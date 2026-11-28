@@ -1,0 +1,12 @@
+.shortcut-guide { margin-top: 2rem; }
+.shortcut-guide ol { padding-inline-start: 1.7rem; }
+.shortcut-guide li { padding-inline-start: .25rem; margin: 1.7rem 0; }
+.shortcut-guide li::marker { color: var(--accent); font-weight: 700; }
+.shortcut-guide h4 { font-size: 1.05rem; margin: 0; }
+.shortcut-guide li p { margin: .3rem 0 .7rem; }
+.shortcut-shot { position: relative; max-width: 27rem; overflow: hidden; border-radius: .55rem; }
+.shortcut-control { display: block; width: 100%; height: auto; }
+.shortcut-shot svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.shortcut-shot ellipse { fill: none; vector-effect: non-scaling-stroke; }
+.shortcut-shot .ring-edge { stroke: #000; stroke-opacity: .75; stroke-width: 4.5; }
+.shortcut-shot .ring { stroke: #ffd15a; stroke-width: 2.5; }

@@ -1,0 +1,1322 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "add.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe Bild und Namen in der Vorschau und tippe oben rechts auf „Hinzufügen“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the picture and name in the preview, then tap Add in the top-right corner."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez l’image et le nom dans l’aperçu, puis touchez « Ajouter » en haut à droite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla l’immagine e il nome nell’anteprima e tocca “Aggiungi” in alto a destra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレビューの画像と名前を確認し、右上の「追加」をタップします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미리보기에서 이미지와 이름을 확인하고 오른쪽 위의 ‘추가’를 탭하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在预览中核对图片和名称，然后轻点右上角的“添加”。"
+          }
+        }
+      }
+    },
+    "add.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf „Hinzufügen“ tippen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Add"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toucher Ajouter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca Aggiungi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「追加」をタップする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘추가’ 누르기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点“添加”"
+          }
+        }
+      }
+    },
+    "app-field.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe in der neuen Aktion auf das blaue Wort „App“. Damit öffnest du die App-Auswahl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the action you just added, tap the blue word “App” next to “Open”. This opens the app picker."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans l’action que vous venez d’ajouter, touchez le mot « App » en bleu. La liste des apps s’ouvre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nell’azione appena aggiunta, tocca la parola “App” in blu. Si apre l’elenco delle app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加したアクションの中にある青い「App」の文字をタップすると、アプリの選択画面が開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방금 추가한 동작 안에서 파란색 ‘앱’ 글자를 탭하세요. 앱 선택 목록이 열립니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在刚添加的操作中，轻点蓝色的“App”字样，即可打开 App 选择列表。"
+          }
+        }
+      }
+    },
+    "app-field.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf das blaue Feld „App“ tippen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the blue App field"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toucher le champ bleu App"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca il campo blu App"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "青い「App」をタップする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파란색 ‘앱’ 누르기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点蓝色的“App”"
+          }
+        }
+      }
+    },
+    "choose-file.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle unter der Vorschau „Bild“ und tippe auf „Datei auswählen“. Siehst du nur ein Symbol neben dem Namen, tippe zuerst auf dieses Symbol."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under the Home Screen preview, select Image, then tap Choose File. If your screen only shows an icon beside the name, tap that icon first."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous l’aperçu, sélectionnez « Image », puis « Choisir un fichier ». Si seule une icône apparaît à côté du nom, touchez-la d’abord."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sotto l’anteprima, seleziona “Immagine” e tocca “Scegli file”. Se vedi solo un’icona accanto al nome, tocca prima l’icona."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホーム画面のプレビューの下で「イメージ」を選び、「ファイルを選択」をタップします。名前の横にアイコンだけが表示される場合は、先にそのアイコンをタップします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈 화면 미리보기 아래에서 ‘이미지’를 선택한 뒤 ‘파일 선택’을 탭하세요. 이름 옆에 아이콘만 보인다면 먼저 그 아이콘을 탭하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在主屏幕预览下方选择“图像”，然后轻点“选取文件”。如果只看到名称旁的图标，先轻点该图标。"
+          }
+        }
+      }
+    },
+    "choose-file.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Bild aus „Dateien“ wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose an image from Files"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir une image dans Fichiers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un’immagine da File"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」から画像を選ぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일에서 이미지 선택하기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从“文件”中选取图片"
+          }
+        }
+      }
+    },
+    "export.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf „Symbol exportieren“ und dann auf „In Dateien sichern“. Wähle einen Ordner und tippe auf „Sichern“. Merke dir den Ordner für die spätere Bildauswahl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Export icon, then Save to Files. Choose a folder and tap Save. Remember that folder so you can find the image in Shortcuts."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez « Exporter l’icône », puis « Enregistrer dans Fichiers ». Choisissez un dossier et touchez « Enregistrer ». Retenez ce dossier pour retrouver l’image dans Raccourcis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca “Esporta icona”, poi “Salva su File”. Scegli una cartella e tocca “Salva”. Ricorda la cartella per ritrovare l’immagine in Comandi Rapidi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「アイコンを書き出す」をタップし、共有メニューから「“ファイル”に保存」を選びます。保存先を選んで「保存」をタップします。あとで「ショートカット」からこのフォルダを開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이콘 내보내기를 탭한 뒤 ‘파일에 저장’을 선택하세요. 폴더를 고르고 ‘저장’을 탭하세요. 나중에 단축어에서 이미지를 찾을 때 이 폴더를 사용합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点“导出图标”，然后选“存储到‘文件’”。选择一个文件夹并轻点“存储”。记住这个位置，稍后在“快捷指令”中选取图片时会用到。"
+          }
+        }
+      }
+    },
+    "home-action.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe im Teilen-Menü auf „Zum Home-Bildschirm“. Ziehe das Menü bei Bedarf auf oder tippe auf „Mehr anzeigen“. Du findest die Option auch im Editor unter „Details“ (ⓘ)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Add to Home Screen in the share menu. If it’s hidden, expand the menu or tap View More. You can also find it in the editor’s Details (ⓘ)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans le menu de partage, touchez « Sur l’écran d’accueil ». Au besoin, déployez le menu ou affichez plus d’options. Ce choix figure aussi dans les détails (ⓘ) de l’éditeur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nel menu di condivisione, tocca “Aggiungi alla schermata Home”. Se non vedi la voce, espandi il menu o mostra altre opzioni. La trovi anche nei dettagli (ⓘ) dell’editor."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有メニューで「ホーム画面に追加」をタップします。見えない場合はメニューを広げるか、「さらに表示」をタップします。編集画面の詳細（ⓘ）からも選べます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 메뉴에서 ‘홈 화면에 추가’를 탭하세요. 보이지 않으면 메뉴를 펼치거나 ‘더 보기’를 탭하세요. 편집기의 세부사항(ⓘ)에서도 찾을 수 있습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在共享菜单中轻点“添加到主屏幕”。如果看不到，展开菜单或轻点“查看更多”。也可以在编辑器的详细信息（ⓘ）中找到此选项。"
+          }
+        }
+      }
+    },
+    "home-action.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Zum Home-Bildschirm“ wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Add to Home Screen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir Sur l’écran d’accueil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli Aggiungi alla schermata Home"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ホーム画面に追加」を選ぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘홈 화면에 추가’ 선택하기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择“添加到主屏幕”"
+          }
+        }
+      }
+    },
+    "home-name.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe in der Vorschau direkt unter dem Symbol auf den kleinen Namen. Ersetze „Open App 1“ oder den angezeigten Namen durch deine gewünschte Beschriftung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the small name directly under the icon in the preview. Replace “Open App 1” (or the name you see) with the label you want on your Home Screen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans l’aperçu, touchez le petit nom juste sous l’icône. Remplacez « Open App 1 » ou le nom affiché par celui que vous voulez sur l’écran d’accueil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nell’anteprima tocca il nome piccolo subito sotto l’icona. Sostituisci “Open App 1” o il nome visualizzato con quello che vuoi sulla schermata Home."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレビューのアイコンのすぐ下にある小さな名前をタップします。「Open App 1」などの仮の名前を消し、ホーム画面に表示したい名前を入力します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미리보기에서 아이콘 바로 아래의 작은 이름을 탭하세요. ‘Open App 1’처럼 미리 입력된 이름을 지우고 홈 화면에 표시할 이름을 입력하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点预览中图标正下方的小字名称。将“Open App 1”或当前显示的名称改为你想在主屏幕上看到的名字。"
+          }
+        }
+      }
+    },
+    "home-name.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Symbol benennen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name the Home Screen icon"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nommer l’icône"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dai un nome all’icona"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホーム画面に表示する名前を付ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈 화면 아이콘 이름 입력하기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为主屏幕图标命名"
+          }
+        }
+      }
+    },
+    "launch.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehe zum Home-Bildschirm und tippe auf das neue Symbol. Private Folder öffnet sich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to your Home Screen and tap the icon you just added. It opens Private Folder."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revenez à l’écran d’accueil et touchez la nouvelle icône. Private Folder s’ouvre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torna alla schermata Home e tocca l’icona appena aggiunta. Si apre Private Folder."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホーム画面に戻り、追加したアイコンをタップします。「Private Folder　鍵付きフォルダ」が開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈 화면으로 돌아가 방금 추가한 아이콘을 탭하세요. Private Folder가 열립니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回主屏幕，轻点刚添加的图标，即可打开 Private Folder。"
+          }
+        }
+      }
+    },
+    "launch.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das neue Symbol ausprobieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try your new icon"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayer la nouvelle icône"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova la nuova icona"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいアイコンから開いてみる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 아이콘으로 열어 보기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "试用新图标"
+          }
+        }
+      }
+    },
+    "library.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne Apples App „Kurzbefehle“. Tippe in der Bibliothek auf „Alle Kurzbefehle“. Siehst du die Liste bereits, gehe zum nächsten Schritt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Apple’s Shortcuts app. If you see Library, tap All Shortcuts. If you’re already in All Shortcuts, go to the next step."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez l’app Raccourcis d’Apple. Dans la bibliothèque, touchez « Tous les raccourcis ». Si cette liste est déjà ouverte, passez à la suite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri l’app Comandi Rapidi di Apple. Nella libreria tocca “Tutti i comandi rapidi”. Se vedi già l’elenco, passa al punto successivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleの「ショートカット」アプリを開きます。「ライブラリ」が表示されたら「すべてのショートカット」をタップします。すでに一覧が開いていれば次へ進みます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple의 단축어 앱을 여세요. 보관함이 보이면 ‘모든 단축어’를 탭하세요. 이미 목록이 열려 있다면 다음 단계로 가세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Apple 的“快捷指令”App。如果看到资源库，轻点“所有快捷指令”。如果已在列表中，直接进行下一步。"
+          }
+        }
+      }
+    },
+    "library.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Kurzbefehle öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open All Shortcuts"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Tous les raccourcis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Tutti i comandi rapidi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「すべてのショートカット」を開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 단축어 열기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开“所有快捷指令”"
+          }
+        }
+      }
+    },
+    "new-shortcut.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe oben rechts auf das Plus (+). Ein leerer Kurzbefehl öffnet sich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the plus (+) in the top-right corner. A blank shortcut opens."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez le plus (+) en haut à droite. Un raccourci vide s’ouvre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca il più (+) in alto a destra. Si apre un comando rapido vuoto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右上のプラス（＋）をタップします。空のショートカットが開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오른쪽 위의 더하기(+)를 탭하세요. 빈 단축어가 열립니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点右上角的加号（+），打开一个空白快捷指令。"
+          }
+        }
+      }
+    },
+    "new-shortcut.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einen Kurzbefehl erstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a shortcut"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer un raccourci"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea un comando rapido"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカットを作成する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단축어 만들기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建快捷指令"
+          }
+        }
+      }
+    },
+    "open-action.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe in der Liste auf „App öffnen“. Fehlt die Aktion, gib „App öffnen“ in das Suchfeld für Aktionen ein und tippe auf das Ergebnis."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Open App in the actions list. If it’s missing, type “Open App” in Search Actions, then tap the result."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez « Ouvrir l’app » dans les actions. Au besoin, saisissez « Ouvrir l’app » dans le champ de recherche des actions, puis touchez le résultat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca “Apri l’app” nell’elenco delle azioni. Se non compare, cerca “Apri l’app” nel campo di ricerca delle azioni e tocca il risultato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクション一覧で「Appを開く」をタップします。見つからない場合は、アクションの検索欄に「Appを開く」と入力し、検索結果をタップします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동작 목록에서 ‘앱 열기’를 탭하세요. 보이지 않으면 동작 검색란에 ‘앱 열기’를 입력하고 결과를 탭하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在操作列表中轻点“打开 App”。如果找不到，在操作搜索栏中输入“打开 App”，然后轻点搜索结果。"
+          }
+        }
+      }
+    },
+    "open-action.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„App öffnen“ hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the Open App action"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter l’action Ouvrir l’app"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi l’azione Apri l’app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「Appを開く」を追加する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘앱 열기’ 동작 추가하기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加“打开 App”操作"
+          }
+        }
+      }
+    },
+    "original.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soll nur der Kurzbefehl auf dem Home-Bildschirm bleiben, halte das ursprüngliche Private Folder-Symbol gedrückt. Wähle „App entfernen“ und dann „Vom Home-Bildschirm entfernen“. Die App bleibt in der App-Mediathek."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To keep only the shortcut on your Home Screen, touch and hold the original Private Folder app icon, tap Remove App, then Remove from Home Screen. The app stays in your App Library."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour ne garder que le raccourci sur l’écran d’accueil, maintenez le doigt sur l’icône d’origine de Private Folder. Touchez « Supprimer l’app », puis « Supprimer de l’écran d’accueil ». L’app reste dans la bibliothèque d’apps."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per tenere solo il comando rapido sulla schermata Home, tieni premuta l’icona originale di Private Folder. Tocca “Rimuovi app”, poi “Rimuovi dalla schermata Home”. L’app resta nella Libreria app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホーム画面にショートカットだけを残すには、元のアプリアイコンを長押しし、「Appを削除」→「ホーム画面から取り除く」を選びます。アプリ本体はAppライブラリに残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈 화면에 단축어만 두려면 기존 Private Folder 앱 아이콘을 길게 누르고 ‘앱 제거’, ‘홈 화면에서 제거’를 차례로 선택하세요. 앱은 앱 보관함에 남습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果只想在主屏幕保留快捷指令，请按住原来的 Private Folder 图标，轻点“移除 App”，再选“从主屏幕移除”。App 会保留在 App 资源库中。"
+          }
+        }
+      }
+    },
+    "saved-image.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe in „Dateien“ auf dein gesichertes Symbolbild. Fehlt es unter „Zuletzt benutzt“, öffne über „Durchsuchen“ den gewählten Ordner. Das Beispiel zeigt das Wetter-Design."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Files, tap the icon image you saved. If it isn’t in Recents, tap Browse and open the folder you saved it in. The example uses the Weather design."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans Fichiers, touchez l’image enregistrée. Si elle ne figure pas dans Récents, touchez Parcourir et ouvrez le dossier choisi. L’exemple utilise le modèle Météo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In File tocca l’immagine salvata. Se non la trovi in Recenti, tocca Sfoglia e apri la cartella che avevi scelto. L’esempio usa il design Meteo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」で保存したアイコン画像をタップします。「最近使った項目」にない場合は「ブラウズ」から保存先のフォルダを開きます。画面例では「天気」のデザインを使っています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일에서 저장해 둔 아이콘 이미지를 탭하세요. 최근 항목에 없으면 ‘둘러보기’에서 저장한 폴더를 여세요. 예시 이미지는 날씨 디자인입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“文件”中轻点之前存储的图标图片。如果“最近项目”里没有，轻点“浏览”并打开当时选的文件夹。示例使用的是天气图标。"
+          }
+        }
+      }
+    },
+    "saved-image.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das gesicherte Symbol auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select your exported icon"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionner l’icône exportée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona l’icona esportata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存したアイコンを選ぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장해 둔 아이콘 선택하기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选取已导出的图标"
+          }
+        }
+      }
+    },
+    "screens.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bilder zeigen die englischen Menüs. Die gelben Kreise markieren die Stellen zum Antippen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The yellow circles show where to tap."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les captures montrent les menus en anglais. Les cercles jaunes indiquent où toucher."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le schermate mostrano i menu in inglese. I cerchi gialli indicano dove toccare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像は英語表示です。黄色い丸がタップする場所の目印です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화면 예시는 영어로 표시됩니다. 노란색 원이 탭할 위치를 알려줍니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "截图中的菜单为英文。黄色圆圈标出了需要轻点的位置。"
+          }
+        }
+      }
+    },
+    "select-app.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche nach Private Folder oder scrolle zum Namen. Tippe darauf. In der Aktion sollte jetzt „Private Folder öffnen“ stehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for Private Folder or scroll to it, then tap its name. The action should now read “Open Private Folder”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherchez Private Folder ou faites défiler la liste, puis touchez son nom. L’action doit maintenant afficher « Ouvrir Private Folder »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca Private Folder o scorri fino al suo nome e toccalo. Ora l’azione dovrebbe indicare “Apri Private Folder”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「Private Folder」で検索するか、一覧をスクロールして「Private Folder　鍵付きフォルダ」をタップします。アクションにアプリ名が入ったことを確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Folder를 검색하거나 목록에서 찾아 이름을 탭하세요. 이제 동작에 Private Folder 이름이 표시됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索 Private Folder，或在列表中找到并轻点它。此时操作应显示“打开 Private Folder”。"
+          }
+        }
+      }
+    },
+    "select-app.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Folder auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Private Folder"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir Private Folder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli Private Folder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Folderを選ぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Folder 선택하기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择 Private Folder"
+          }
+        }
+      }
+    },
+    "share.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe unten im Editor auf „Teilen“. Das Symbol ist das Quadrat mit dem Pfeil nach oben neben der Wiedergabetaste."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the bottom of the shortcut editor, tap Share. Look for the square with an arrow pointing up, beside the play button."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En bas de l’éditeur, touchez Partager. C’est le carré avec une flèche vers le haut, à côté du bouton de lecture."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In fondo all’editor, tocca Condividi. È il quadrato con la freccia verso l’alto, accanto al tasto di riproduzione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編集画面の下で「共有」をタップします。再生ボタンの隣にある、四角に上向き矢印のボタンです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단축어 편집기 하단에서 공유 버튼을 탭하세요. 재생 버튼 옆의 사각형에 위쪽 화살표가 있는 아이콘입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在编辑器底部轻点共享按钮。它就在播放按钮旁，图标是带向上箭头的方框。"
+          }
+        }
+      }
+    },
+    "share.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Teilen-Menü öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the Share menu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le menu de partage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri il menu di condivisione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有メニューを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 메뉴 열기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开共享菜单"
+          }
+        }
+      }
+    },
+    "web.start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne in den Einstellungen von Private Folder den Bereich für das App-Symbol. Wähle ein Design und tippe auf „Benannten Kurzbefehl einrichten“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Private Folder, open App icon in settings, choose a design, then tap Set up a named shortcut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans les réglages de Private Folder, ouvrez la rubrique de l’icône de l’app. Choisissez un modèle, puis ouvrez le guide pour créer un raccourci personnalisé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nelle impostazioni di Private Folder, apri la sezione per l’icona dell’app. Scegli un design e apri la guida per creare un comando rapido con un nome personalizzato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「Private Folder　鍵付きフォルダ」の設定で「アプリアイコン」を開き、デザインを選んで、「名前付きのショートカットを作成」をタップします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Folder 설정에서 앱 아이콘을 열고 디자인을 선택한 다음 ‘원하는 이름으로 단축어 만들기’를 탭하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Private Folder 的设置中打开 App 图标，选好样式，再打开设置自定义名称快捷指令的指南。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

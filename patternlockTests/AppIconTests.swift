@@ -67,6 +67,32 @@ import XCTest
         }
     }
 
+    func testNamedShortcutGuideIncludesEveryImageTargetAndTranslation() throws {
+        let steps = try ShortcutGuideStep.load()
+        XCTAssertEqual(steps.count, 12)
+        XCTAssertEqual(Set(steps.map(\.id)).count, steps.count)
+        for step in steps {
+            let image = try XCTUnwrap(UIImage(named: "ShortcutGuide/" + step.id)?.cgImage, step.id)
+            XCTAssertEqual(CGFloat(image.width), step.width)
+            XCTAssertEqual(CGFloat(image.height), step.height)
+            let bounds = CGRect(x: 0, y: 0, width: step.width, height: step.height)
+            XCTAssertFalse(step.rings.isEmpty)
+            for ring in step.rings {
+                XCTAssertTrue(bounds.contains(CGRect(x: ring.x, y: ring.y, width: ring.width, height: ring.height)), step.id)
+            }
+        }
+        let keys = steps.flatMap { [$0.id + ".title", $0.id + ".body"] } + ["export.note", "screens.note", "original.note"]
+        for language in ["en", "ja", "de", "fr", "it", "ko", "zh-Hans"] {
+            let url = try XCTUnwrap(Bundle.main.url(forResource: language, withExtension: "lproj"))
+            let bundle = try XCTUnwrap(Bundle(url: url))
+            for key in keys {
+                let text = bundle.localizedString(forKey: key, value: nil, table: "ShortcutGuide")
+                XCTAssertFalse(text.isEmpty)
+                XCTAssertNotEqual(text, key, "\(language) \(key)")
+            }
+        }
+    }
+
     func testIconPickerRendersAtPhoneAndTabletWidths() async throws {
         let client = IconClient()
         client.alternateIconName = "AppIconChatbot"
