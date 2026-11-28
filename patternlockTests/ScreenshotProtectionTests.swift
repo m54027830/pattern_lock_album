@@ -26,8 +26,18 @@ import XCTest
     }
 
     func testProtectedHostingKeepsEnvironmentTextEditingAndSheetDismissal() async throws {
+        try await checkHosting(allowsReviewCapture: false)
+    }
+
+    func testReviewCaptureShowsRootAndSheetWithoutSecureCanvases() async throws {
+        try await checkHosting(allowsReviewCapture: true)
+    }
+
+    private func checkHosting(allowsReviewCapture: Bool) async throws {
         let state = ScreenshotTestState()
-        let host = UIHostingController(rootView: ScreenshotTestRoot(state: state).screenshotProtected().environment(\.patternGridSize, 3))
+        let host = UIHostingController(rootView: ScreenshotTestRoot(state: state).screenshotProtected()
+            .environment(\.patternGridSize, 3)
+            .environment(\.allowsReviewCapture, allowsReviewCapture))
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         window.rootViewController = host
@@ -35,6 +45,7 @@ import XCTest
         defer { window.isHidden = true; window.rootViewController = nil }
         try await settle(window)
         XCTAssertEqual(state.gridSize, 3)
+        XCTAssertEqual(textFields(in: host.view).contains { $0 is ScreenshotPassthroughTextField }, !allowsReviewCapture)
         let field = try XCTUnwrap(textFields(in: host.view).first { !($0 is ScreenshotPassthroughTextField) })
         XCTAssertTrue(field.becomeFirstResponder())
         field.text = "Family"
@@ -50,7 +61,7 @@ import XCTest
         XCTAssertTrue(presented.isModalInPresentation || presentation.delegate?.presentationControllerShouldDismiss?(presentation) == false,
                       "Protecting a sheet must preserve its dismissal policy")
         XCTAssertEqual(presented.sheetPresentationController?.detents.map(\.identifier), [.medium])
-        XCTAssertFalse(textFields(in: presented.view).filter { $0 is ScreenshotPassthroughTextField }.isEmpty)
+        XCTAssertEqual(textFields(in: presented.view).contains { $0 is ScreenshotPassthroughTextField }, !allowsReviewCapture)
         XCTAssertNotNil(state.dismissSheet)
         state.dismissSheet?()
         try await settle(window)

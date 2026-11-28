@@ -3,7 +3,7 @@ import XCTest
 @testable import patternlock
 
 @MainActor final class ScreenCapturePrivacyTests: XCTestCase {
-    private func fixture(captured: Bool = false, delay: @escaping @MainActor @Sendable () async throws -> Void = {
+    private func fixture(captured: Bool = false, allowsReviewCapture: Bool = false, delay: @escaping @MainActor @Sendable () async throws -> Void = {
         try await Task.sleep(for: .seconds(2))
     }) throws -> (UIWindowScene, UIWindow, CapturePrivacyAnchor, ScenePrivacyShield.Coordinator) {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -11,7 +11,7 @@ import XCTest
         window.rootViewController = UIViewController()
         window.traitOverrides.sceneCaptureState = captured ? .active : .inactive
         window.isHidden = false
-        let owner = ScenePrivacyShield(onInactive: {}, onBackground: {}, onActive: {})
+        let owner = ScenePrivacyShield(allowsReviewCapture: allowsReviewCapture, onInactive: {}, onBackground: {}, onActive: {})
         let coordinator = ScenePrivacyShield.Coordinator(owner: owner, screenshotDelay: delay)
         let anchor = CapturePrivacyAnchor { [weak coordinator] in coordinator?.attach(to: $0) }
         coordinator.anchor = anchor
@@ -25,6 +25,23 @@ import XCTest
         try XCTUnwrap(scene.windows.last {
             !$0.isHidden && $0.rootViewController?.view.accessibilityIdentifier == "screenCaptureCover"
         })
+    }
+
+    func testReviewCaptureAllowsRecordingAndScreenshotsButStillCoversInactiveScene() async throws {
+        let (scene, window, _, coordinator) = try fixture(captured: true, allowsReviewCapture: true)
+        defer { coordinator.stop(); window.isHidden = true }
+        XCTAssertNil(coordinator.cover)
+        window.traitOverrides.sceneCaptureState = .inactive
+        window.layoutIfNeeded()
+        window.traitOverrides.sceneCaptureState = .active
+        window.layoutIfNeeded()
+        NotificationCenter.default.post(name: UIApplication.userDidTakeScreenshotNotification, object: nil)
+        await Task.yield()
+        XCTAssertNil(coordinator.cover)
+        NotificationCenter.default.post(name: UIScene.willDeactivateNotification, object: scene)
+        let cover = try XCTUnwrap(coordinator.cover)
+        XCTAssertFalse(cover.isHidden)
+        XCTAssertNotEqual(cover.rootViewController?.view.accessibilityIdentifier, "screenCaptureCover")
     }
 
     func testAlreadyCapturedSceneStartsWithAnOpaqueWhiteCover() throws {

@@ -12,6 +12,7 @@ struct patternlockApp: App {
     var body: some Scene {
         WindowGroup {
             PatternAppRoot().screenshotProtected()
+                .environment(\.allowsReviewCapture, DeveloperSettings.allowScreenCaptureForReview)
         }
     }
 }

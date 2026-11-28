@@ -10,6 +10,7 @@ struct PatternAppRoot: View {
     @State private var lock = PatternLockStore()
     @State private var libraries = VaultLibraries.shared
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.allowsReviewCapture) private var allowsReviewCapture
 
     var body: some View {
         ZStack {
@@ -50,6 +51,7 @@ struct PatternAppRoot: View {
         // A separate window covers presented photos, pickers, and share sheets as
         // well as the root view before iOS takes its app-switcher snapshot.
         .background(ScenePrivacyShield(
+            allowsReviewCapture: allowsReviewCapture,
             onInactive: { lock.becameInactive() },
             onBackground: { lock.enteredBackground(); libraries.dismissPresentations() },
             onActive: { await lock.activate() }
@@ -113,6 +115,7 @@ struct PatternAppRoot: View {
 }
 
 struct ScenePrivacyShield: UIViewRepresentable {
+    var allowsReviewCapture = false
     let onInactive: @MainActor () -> Void
     let onBackground: @MainActor () -> Void
     let onActive: @MainActor () async -> Void
@@ -135,7 +138,7 @@ struct ScenePrivacyShield: UIViewRepresentable {
         weak var anchor: UIView?
         private weak var contentWindow: UIWindow?
         private var captureRegistration: (any UITraitChangeRegistration)?
-        private var cover: UIWindow?
+        private(set) var cover: UIWindow?
         private var observers: [NSObjectProtocol] = []
         private var activationTask: Task<Void, Never>?
         private var screenshotTask: Task<Void, Never>?
@@ -159,6 +162,7 @@ struct ScenePrivacyShield: UIViewRepresentable {
             guard contentWindow !== window else { return }
             if let captureRegistration { contentWindow?.unregisterForTraitChanges(captureRegistration) }
             contentWindow = window
+            guard !owner.allowsReviewCapture else { return }
             captureRegistration = window.registerForTraitChanges([UITraitSceneCaptureState.self]) { [weak self] (window: UIWindow, _: UITraitCollection) in
                 self?.captureChanged(window.traitCollection.sceneCaptureState == .active)
             }
@@ -202,6 +206,7 @@ struct ScenePrivacyShield: UIViewRepresentable {
                     }
                 }
             })
+            guard !owner.allowsReviewCapture else { return }
             observers.append(center.addObserver(forName: UIApplication.userDidTakeScreenshotNotification, object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.screenshotTaken() }
             })

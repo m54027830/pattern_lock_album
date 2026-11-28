@@ -129,12 +129,15 @@ struct VaultVideoPlayback: View {
     var isActive = true
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isSceneCaptured) private var isCaptured
+    @Environment(\.allowsReviewCapture) private var allowsReviewCapture
     @State private var player: AVPlayer?
     @State private var duration = 0.0
     @State private var scrubPosition = 0.0
     @State private var isScrubbing = false
     @State private var resumeAfterScrubbing = false
     @State private var failed = false
+
+    private var captureBlocksPlayback: Bool { isCaptured && !allowsReviewCapture }
 
     var body: some View {
         VStack(spacing: 12) {
@@ -164,7 +167,7 @@ struct VaultVideoPlayback: View {
                                 player.pause()
                             } else {
                                 player.seek(to: CMTime(seconds: scrubPosition, preferredTimescale: 600))
-                                if resumeAfterScrubbing && !isSaving && isActive && !isCaptured && scenePhase == .active { player.play() }
+                                if resumeAfterScrubbing && !isSaving && isActive && !captureBlocksPlayback && scenePhase == .active { player.play() }
                                 resumeAfterScrubbing = false
                             }
                             isScrubbing = editing
@@ -173,7 +176,7 @@ struct VaultVideoPlayback: View {
                         Text(verbatim: timestamp(isScrubbing ? scrubPosition : position) + " / " + timestamp(duration))
                             .font(.caption.monospacedDigit()).fixedSize()
                     }
-                    .disabled(isSaving || !isActive || isCaptured).padding(.horizontal, 16)
+                    .disabled(isSaving || !isActive || captureBlocksPlayback).padding(.horizontal, 16)
                 }
             } else if failed {
                 ContentUnavailableView(String(localized: "This file could not be opened."), systemImage: "video")
@@ -193,7 +196,7 @@ struct VaultVideoPlayback: View {
         }
         .onChange(of: isSaving) { _, saving in if saving { pause() } }
         .onChange(of: isActive) { _, active in if !active { pause() } }
-        .onChange(of: isCaptured) { _, captured in if captured { pause() } }
+        .onChange(of: captureBlocksPlayback) { _, blocked in if blocked { pause() } }
         .onChange(of: scenePhase) { _, phase in if phase != .active { pause() } }
         .onDisappear { pause(); player?.replaceCurrentItem(with: nil); player = nil }
     }

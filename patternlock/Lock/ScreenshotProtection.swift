@@ -1,6 +1,10 @@
 import SwiftUI
 import UIKit
 
+extension EnvironmentValues {
+    @Entry var allowsReviewCapture = false
+}
+
 /// Adapted from the secure-text-field container in the Mrs. GREEN APPLE app.
 /// UIKit does not document protecting arbitrary content this way. Keep the
 /// dependency on its canvas hierarchy here and verify it on supported devices.
@@ -173,16 +177,21 @@ extension View {
 /// boundary, just like the environment and dismiss action do in the other direction.
 private struct ScreenshotProtectedPresentation<Content: View>: View {
     let content: Content
+    @Environment(\.allowsReviewCapture) private var allowsReviewCapture
     @State private var presentation = ScreenshotPresentationPreferences()
 
     var body: some View {
-        ScreenshotProtectedContent(content: content.onPreferenceChange(ScreenshotPresentationKey.self) { presentation = $0 },
-                                   preventsDismissal: presentation.preventsDismissal ?? false)
-            .ignoresSafeArea(.container)
-            .interactiveDismissDisabled(presentation.preventsDismissal ?? false)
-            .presentationDetents(presentation.detents ?? [.large])
-            .presentationDragIndicator(presentation.dragIndicator ?? .automatic)
-            .preferredColorScheme(presentation.colorScheme)
+        if allowsReviewCapture {
+            content
+        } else {
+            ScreenshotProtectedContent(content: content.onPreferenceChange(ScreenshotPresentationKey.self) { presentation = $0 },
+                                       preventsDismissal: presentation.preventsDismissal ?? false)
+                .ignoresSafeArea(.container)
+                .interactiveDismissDisabled(presentation.preventsDismissal ?? false)
+                .presentationDetents(presentation.detents ?? [.large])
+                .presentationDragIndicator(presentation.dragIndicator ?? .automatic)
+                .preferredColorScheme(presentation.colorScheme)
+        }
     }
 }
 
