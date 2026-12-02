@@ -20,13 +20,13 @@ def main():
     subprocess.run([sys.executable,str(SOURCE/'verify.py')],check=True)
     config=json.loads((SOURCE/'publisher.json').read_text())
     OUTPUT.mkdir(parents=True,exist_ok=True)
-    status=('Public support email remains TBD. The pages show a localized draft notice\nand an unlinked email placeholder. Replace it before final publication.'
-            if not config.get('support_email') else 'Publisher details are configured. Review the legal content before publication.')
+    status=('The support form URL is pending. The pages show a draft notice and\nan unlinked placeholder. Configure the form URL before publication.'
+            if not config.get('support_form_url') else 'Publisher details are configured. Review the legal content before publication.')
     notes=f'''{config['app_name']} HTML documentation — all seven app languages
 
 Publisher: {config['company_name']} (developer: {config['developer_name']})
 Country: {config['developer_country']}
-Support email: {config.get('support_email') or 'TBD'}
+Support form: {config.get('support_form_url') or 'TBD'}
 App version: {config['app_version']}
 Documentation updated: {max([config['updated'], *config.get('document_updates', {}).values()])}
 
@@ -74,10 +74,10 @@ Edit publisher.json for contact details, content_*.py for document text, and
 locales.json / add_locales.py for shared interface text. The named-shortcut guide
 uses the same translations and cropped screenshots as the app. Then run:
   python3 docs/site-source/package.py
-For publication, require a real support address:
+For publication, require a support form URL:
   python3 docs/site-source/package.py --require-publisher
 This rebuilds docs/site/, checks every internal link and all seven app locales,
-and recreates the archive. Supplying the email removes draft notices on rebuild.
+and recreates the archive. Completing the publisher details removes draft notices.
 
 PACKAGE
 Private-Folder-HTML-Pages-All-Languages.zip is the current package. The earlier

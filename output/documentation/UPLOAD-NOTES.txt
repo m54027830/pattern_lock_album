@@ -2,13 +2,12 @@ Private Folder HTML documentation — all seven app languages
 
 Publisher: Green Monster (developer: Studio M.)
 Country: Japan
-Support email: TBD
+Support form: https://docs.google.com/forms/d/e/1FAIpQLSfvmiv8gdkuvK2kKyvOeAUJ0z0vDEYBTT-0N5L--ZNCRDBRKQ/viewform
 App version: 1.0.0
 Documentation updated: 2026-11-28
 
 STATUS
-Public support email remains TBD. The pages show a localized draft notice
-and an unlinked email placeholder. Replace it before final publication.
+Publisher details are configured. Review the legal content before publication.
 Nothing has been published or uploaded.
 
 UPLOAD
@@ -51,10 +50,10 @@ Edit publisher.json for contact details, content_*.py for document text, and
 locales.json / add_locales.py for shared interface text. The named-shortcut guide
 uses the same translations and cropped screenshots as the app. Then run:
   python3 docs/site-source/package.py
-For publication, require a real support address:
+For publication, require a support form URL:
   python3 docs/site-source/package.py --require-publisher
 This rebuilds docs/site/, checks every internal link and all seven app locales,
-and recreates the archive. Supplying the email removes draft notices on rebuild.
+and recreates the archive. Completing the publisher details removes draft notices.
 
 PACKAGE
 Private-Folder-HTML-Pages-All-Languages.zip is the current package. The earlier

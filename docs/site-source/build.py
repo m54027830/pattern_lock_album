@@ -7,6 +7,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 import content_en
 import content_ja
 import importlib
@@ -20,10 +21,13 @@ CSS = (SOURCE / 'style.css').read_text()
 GUIDE_CSS = (SOURCE / 'shortcut-guide.css').read_text()
 JS = (SOURCE / 'faq.js').read_text()
 ORDER = ['privacy-policy', 'terms-of-use', 'manual', 'faq']
-REQUIRED = ['developer_name', 'support_email', 'developer_country']
+REQUIRED = ['developer_name', 'support_form_url', 'developer_country']
 MISSING = [key for key in REQUIRED if not isinstance(CONFIG.get(key), str) or not CONFIG[key].strip()]
-if CONFIG.get('support_email') and not re.fullmatch(r'[^\s<>"@]+@[^\s<>"@]+\.[^\s<>"@]+', CONFIG['support_email']):
-    raise SystemExit('support_email must be a plain email address, not a URL.')
+if 'support_form_url' not in MISSING:
+    support_url = CONFIG['support_form_url']
+    parts = urlsplit(support_url)
+    if parts.scheme != 'https' or not parts.hostname or parts.username is not None or re.search(r'[\s<>"]', support_url):
+        raise SystemExit('support_form_url must be a valid HTTPS URL.')
 
 LANGUAGES = ['en', 'ja', 'ko', 'fr', 'de', 'it', 'zh-Hans']
 LABELS = json.loads((SOURCE / 'locales.json').read_text())
@@ -65,15 +69,15 @@ def esc(value): return html.escape(str(value), quote=True)
 
 def render_copy(value, lang):
     l = LABELS[lang]
-    for token, key in [('publisher','developer_name'),('contact','support_email'),('country','developer_country')]:
+    for token, key in [('publisher','developer_name'),('contact','support_form_url'),('country','developer_country')]:
         supplied = CONFIG.get(key)
-        if supplied:
+        if key not in MISSING:
             replacement = esc(supplied)
             if token == 'publisher' and CONFIG.get('company_name'):
                 company = esc(CONFIG['company_name'])
                 replacement = f'{company} ({l["developer"]}: {esc(supplied)})'
             if token == 'country' and supplied == 'Japan': replacement = l['japan']
-            if token == 'contact': replacement = f'<a href="mailto:{esc(supplied)}">{esc(supplied)}</a>'
+            if token == 'contact': replacement = f'<a href="{esc(supplied)}">{esc(l["contact"])}</a>'
         else:
             replacement = f'<span class="placeholder">[{l["tbd"] if token == "contact" else l[token]}]</span>'
         value = value.replace('{{' + token + '}}', replacement)
@@ -144,7 +148,7 @@ def chrome(lang, pages, slug, title, description, lead, main, toc='', home=False
 {draft}
 {body}
 </main>
-<footer class="footer"><div class="shell"><div class="footer-inner"><div><strong>{app_name}</strong><p>{l['foot']}</p></div><div class="footer-links">{footerlinks}</div></div><p class="footer-note">{l['support']}: {render_copy('{{contact}}',lang)}</p></div></footer>
+<footer class="footer"><div class="shell"><div class="footer-inner"><div><strong>{app_name}</strong><p>{l['foot']}</p></div><div class="footer-links">{footerlinks}</div></div><p class="footer-note">{render_copy('{{contact}}',lang)}</p></div></footer>
 {script}
 </body>
 </html>

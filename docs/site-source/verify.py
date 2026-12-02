@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import content_en
-from build import FAVICON, HEADER_ICON, LANGUAGES, LABELS, pages_for, SOURCE
+from build import CONFIG, FAVICON, HEADER_ICON, LANGUAGES, LABELS, MISSING, pages_for, SOURCE
 from shortcut_guide import ASSETS, IMAGES, STEPS
 import json
 
@@ -92,12 +92,12 @@ def main():
             target=(path.parent/link['href']).resolve()
             assert target.name==path.name, (path,'switcher changes document',link)
             assert pages[target].lang==link['hreflang'], (path,'switcher wrong language',link)
-        for link in page.links:
-            assert not link.lower().startswith('mailto:tbd'), (path,'placeholder must not be a mailbox')
+        if 'support_form_url' not in MISSING:
+            assert CONFIG['support_form_url'] in page.links, (path,'missing support form link')
         for link in page.links:
             split=urlsplit(link)
             if split.scheme:
-                assert split.scheme in {'https','mailto'}, (path,link)
+                assert split.scheme == 'https', (path,link)
                 continue
             assert not split.netloc and not split.path.startswith('/'), (path,'nonportable link',link)
             target=(path.parent/unquote(split.path)).resolve() if split.path else path

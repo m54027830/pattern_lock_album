@@ -3,11 +3,10 @@
   "localized_app_names": {"ja": "Private Folder　鍵付きフォルダ"},
   "developer_name": "Studio M.",
   "company_name": "Green Monster",
-  "support_email": null,
+  "support_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfvmiv8gdkuvK2kKyvOeAUJ0z0vDEYBTT-0N5L--ZNCRDBRKQ/viewform",
   "developer_country": "Japan",
   "updated": "2026-11-27",
   "document_updates": {"manual": "2026-11-28", "faq": "2026-11-28"},
   "app_version": "1.0.0",
-  "source_commit": "096039ac9044b2626f3887757a698519acc71bf1",
-  "support_email_status": "TBD"
+  "source_commit": "096039ac9044b2626f3887757a698519acc71bf1"
 }

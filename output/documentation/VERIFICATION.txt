@@ -6,7 +6,9 @@ metallic folder artwork at viewport widths of 320, 375, 821, 1024, and 1347 px.
 Current package: Private-Folder-HTML-Pages-All-Languages.zip
 Languages match the app catalog: en, ja, ko, fr, de, it, zh-Hans.
 Publisher: Green Monster (developer: Studio M.). Country: Japan.
-Public support email remains TBD at the user's request; no fake mailbox is linked.
+On 1 December 2026, all 35 rebuilt pages linked to the public Google Forms
+responder page. The form opened without signing in, and the upload archive
+matched the rebuilt pages.
 
 PASS: 35 HTML files: Privacy Policy, Terms, Manual, FAQ and home in all 7 languages.
 PASS: The icon FAQ links to the illustrated shortcut guide in all seven languages.
@@ -50,5 +52,5 @@ Rebuild and package:
   python3 docs/site-source/package.py
   node --check docs/site-source/faq.js
   node --check docs/site-source/language.js
-Use package.py --require-publisher after setting the real support address.
+Use package.py --require-publisher to verify the configured publisher details.
 No files have been published or uploaded.

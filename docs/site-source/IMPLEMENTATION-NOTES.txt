@@ -14,11 +14,9 @@ CDN, account, or backend is required. Native FAQ disclosures work without JavaSc
 Relative paths support hosting in a subdirectory or opening index.html locally.
 
 EDIT AND REBUILD
-1. Edit publisher.json with the actual developer/company name, public support
-   email, and developer country. Green Monster (company) and Studio M. (developer)
-   and Japan (country) were supplied by the user. Public support email remains TBD.
-   Keep support_email null until the real mailbox is provided; no placeholder
-   mailto link is generated.
+1. Edit publisher.json with the developer/company name, public support form URL,
+   and developer country. The support_form_url field uses the Google Forms
+   responder link.
 2. Edit content_*.py for copy changes. Keep all seven versions and section IDs
    aligned. UI text is in locales.json (English/Japanese) and add_locales.py.
    Language codes are checked against the app string catalog by verify.py.
@@ -29,9 +27,9 @@ EDIT AND REBUILD
    node --check docs/site-source/language.js
    python3 docs/site-source/package.py
 The ordinary build command without --require-publisher intentionally allows drafts.
-Missing support email produces a localized TBD placeholder and a draft banner. Supplying
-all three fields removes that banner on the next build. Do not upload the source
-directory as public site content.
+Missing support form URL produces a localized placeholder and a draft banner.
+Supplying all required fields removes the banner on the next build. Upload the
+generated pages from docs/site/.
 
 PUBLISHER REVIEW
 The Privacy Policy and Terms are implementation-informed drafts, not a legal
