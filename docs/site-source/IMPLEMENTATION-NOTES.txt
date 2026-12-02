@@ -14,7 +14,7 @@ CDN, account, or backend is required. Native FAQ disclosures work without JavaSc
 Relative paths support hosting in a subdirectory or opening index.html locally.
 
 EDIT AND REBUILD
-1. Edit publisher.json with the developer/company name, public support form URL,
+1. Edit publisher.json with the developer name, public support form URL,
    and developer country. The support_form_url field uses the Google Forms
    responder link.
 2. Edit content_*.py for copy changes. Keep all seven versions and section IDs

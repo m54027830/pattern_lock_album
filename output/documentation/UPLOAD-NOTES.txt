@@ -1,6 +1,6 @@
 Private Folder HTML documentation — all seven app languages
 
-Publisher: Green Monster (developer: Studio M.)
+Publisher: Studio M
 Country: Japan
 Support form: https://docs.google.com/forms/d/e/1FAIpQLSfvmiv8gdkuvK2kKyvOeAUJ0z0vDEYBTT-0N5L--ZNCRDBRKQ/viewform
 App version: 1.0.0

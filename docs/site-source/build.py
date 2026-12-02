@@ -73,9 +73,6 @@ def render_copy(value, lang):
         supplied = CONFIG.get(key)
         if key not in MISSING:
             replacement = esc(supplied)
-            if token == 'publisher' and CONFIG.get('company_name'):
-                company = esc(CONFIG['company_name'])
-                replacement = f'{company} ({l["developer"]}: {esc(supplied)})'
             if token == 'country' and supplied == 'Japan': replacement = l['japan']
             if token == 'contact': replacement = f'<a href="{esc(supplied)}">{esc(l["contact"])}</a>'
         else:

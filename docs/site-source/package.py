@@ -24,7 +24,7 @@ def main():
             if not config.get('support_form_url') else 'Publisher details are configured. Review the legal content before publication.')
     notes=f'''{config['app_name']} HTML documentation — all seven app languages
 
-Publisher: {config['company_name']} (developer: {config['developer_name']})
+Publisher: {config['developer_name']}
 Country: {config['developer_country']}
 Support form: {config.get('support_form_url') or 'TBD'}
 App version: {config['app_version']}

@@ -5,7 +5,8 @@ metallic folder artwork at viewport widths of 320, 375, 821, 1024, and 1347 px.
 
 Current package: Private-Folder-HTML-Pages-All-Languages.zip
 Languages match the app catalog: en, ja, ko, fr, de, it, zh-Hans.
-Publisher: Green Monster (developer: Studio M.). Country: Japan.
+Publisher: Studio M
+Country: Japan
 On 1 December 2026, all 35 rebuilt pages linked to the public Google Forms
 responder page. The form opened without signing in, and the upload archive
 matched the rebuilt pages.
