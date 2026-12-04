@@ -1,4 +1,5 @@
 #!/usr/bin/env swift
+import AppKit
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -42,6 +43,13 @@ func render(_ name: String, pixels: Int) -> CGImage {
         }
     }
     switch name {
+    case "Classic":
+        let folder = NSImage(contentsOf: root.appending(path: "scripts/secret-folder.svg"))!
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: c, flipped: true)
+        folder.draw(in: CGRect(x: 0, y: 0, width: 1024, height: 1024),
+                    from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+        NSGraphicsContext.restoreGraphicsState()
     case "ProPurchase", "SpecialPurchase":
         let isSpecial = name == "SpecialPurchase"
         let palette: [UInt32] = [0x344C69, 0x223953, 0x14273E]
@@ -277,8 +285,11 @@ if CommandLine.arguments.contains("--purchase-icons") {
     }
     exit(0)
 }
-// The approved 1024px AppIcon is also the artwork for the picker, launch screen, and website.
+// The primary PNG also supplies the picker, launch screen, and website.
 let primaryURL = assets.appending(path: "AppIcon.appiconset/AppIcon.png")
+if CommandLine.arguments.contains("--draw-primary") {
+    try write(render("Classic", pixels: 1024), to: primaryURL)
+}
 let primaryData = try Data(contentsOf: primaryURL)
 guard let source = CGImageSourceCreateWithData(primaryData as CFData, nil),
       let primary = CGImageSourceCreateImageAtIndex(source, 0, nil),
