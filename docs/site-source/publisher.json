@@ -4,8 +4,8 @@
   "developer_name": "Studio M",
   "support_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfvmiv8gdkuvK2kKyvOeAUJ0z0vDEYBTT-0N5L--ZNCRDBRKQ/viewform",
   "developer_country": "Japan",
-  "updated": "2026-11-27",
-  "document_updates": {"manual": "2026-11-28", "faq": "2026-11-28"},
+  "updated": "2026-12-11",
+  "document_updates": {"manual": "2026-12-11", "faq": "2026-12-11"},
   "app_version": "1.0.0",
-  "source_commit": "096039ac9044b2626f3887757a698519acc71bf1"
+  "source_commit": "f109b1b2f10412750ca2a81802b60517f7c86197"
 }

@@ -1,6 +1,7 @@
 Private Folder documentation — editorial and implementation notes
-Content reviewed: 15 November 2026
+Content reviewed: 11 December 2026
 Branding updated: 27 November 2026
+Terminology updated: 11 December 2026 (app UI now says folder/subfolder, not vault/folder)
 App: Private Folder 1.0.0
 The source_commit in publisher.json identifies the revision used for the content review.
 
@@ -63,6 +64,16 @@ IMPORTANT DISTINCTIONS FROM MARKETING COPY
   and is not automatic bidirectional synchronization across personal devices.
 - Shared vaults require online authorization at opening and while open. Open
   counts are local to an installation, not a global tamper-resistant lifetime cap.
+- Screen-capture protection is app-wide, not a per-share option. App content is
+  hosted in a secure text-field canvas so screenshots and recordings show a blank
+  screen; recording/mirroring and the two seconds after a screenshot show a blank
+  cover window. It relies on undocumented UIKit behavior, cannot stop an external
+  camera, and system-presented views (photo picker, Files, share sheet) may still
+  be captured. Copy says "designed to", never "prevents". Creating a share now
+  requires a recipient label.
+- Public copy follows the app's terms: a "folder" is what code calls a vault, and a
+  "subfolder" is what code calls a folder. Section/FAQ IDs (vaults, folder-delete)
+  keep their old names so existing links still resolve.
 - Duress removes other local credentials, leaves their file bytes on disk, rotates
   the survivor's recovery phrase, suppresses backup/sharing persistently, and
   queues owned-share revocation. Earlier personal cloud backups can remain. A
@@ -85,6 +96,10 @@ patternlock/Lock/InstallationCredentialStorage.swift: installation-bound encrypt
 patternlock/Lock/PatternAppRoot.swift and PatternLockView.swift: onboarding, lock
   lifecycle, recovery, new-vault routing, imports and shared-vault access.
 patternlock/Lock/FaceIDAuthenticator.swift: biometric-only policy and results.
+patternlock/Lock/ScreenshotProtection.swift and PatternAppRoot.swift
+  (ScenePrivacyShield): screenshot/recording protection and blank capture cover.
+patternlock/Library/MediaViewer.swift and CaptureReviewView.swift: fullscreen
+  viewer and in-app video playback without AirPlay or Picture in Picture.
 patternlock/Settings/RecoveryPhrase.swift: generated/custom phrase rules.
 patternlock/Settings/BackupSettingsViews.swift: encrypted backup file workflow.
 patternlock/Settings/GridSizeSettingsView.swift: atomic grid migration.
